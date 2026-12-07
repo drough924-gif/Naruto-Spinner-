@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <title>Naruto Character Wheel</title>
-<meta name="claude:search" content="A spin-the-wheel page that builds a Naruto character over about 36 wheels: clan (48 clans), village, homeland, era, story, name, age, hair, personality, kekkei genkai, eyes (dojutsu), chakra nature and second nature, rank, sensei, fighting style, weapon, gear, signature jutsu, forbidden jutsu, summon, sage mode, tailed beast, special trait, weakness, best friend, rival, enemy, biggest mission, reputation, dream, fear, training arc and power level, plus bonus wheels for Mangekyo power, Susanoo colour, Byakugan level, Rinnegan power and beast bond. You spin each wheel yourself with the SPIN button or by flicking it; it spins for about 7 seconds and lands on your answer. At the end you see your full character. Black background, phone-style spinner like the wheel videos on TikTok.">
+<meta name="claude:search" content="A spin-the-wheel page that builds a Naruto character over about 36 wheels: clan (48 clans), village, homeland, era, story, name, age, hair, personality, kekkei genkai, eyes (dojutsu), chakra nature and second nature, rank, sensei, fighting style, weapon, gear, signature jutsu, forbidden jutsu, summon, sage mode, tailed beast, special trait, weakness, best friend, rival, enemy, biggest mission, reputation, dream, fear, training arc and power level, plus bonus wheels for Mangekyo power, Susanoo colour, Byakugan level, Rinnegan power and beast bond. You spin each wheel yourself with the SPIN button or by flicking it; it spins for 3.3 seconds and lands on your answer. At the end you see your full character. Black background, phone-style spinner like the wheel videos on TikTok.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
 <style>
@@ -387,9 +387,9 @@ function spin(power = 0.6, dir = 1) {
   const target = 1.5 * Math.PI - (k + 0.5 + (Math.random() * 2 - 1) * 0.36) * a;
   // The spin is the whole point and the player starts it, so it runs full length even
   // with Reduce Motion on; only the small pop and swap effects follow that setting.
-  const turns = Math.round(2.5 + power * 1.5 + Math.random() * 0.8);
+  const turns = Math.round(2 + power + Math.random() * 0.6);
   const delta = dir > 0 ? mod(target - rot) + turns * TAU : -(mod(rot - target) + turns * TAU);
-  anim = { from: rot, to: rot + delta, t0: performance.now(), dur: 6000 + power * 1200 + Math.random() * 800, k, dir: dir > 0 ? 1 : -1 };
+  anim = { from: rot, to: rot + delta, t0: performance.now(), dur: 3300, k, dir: dir > 0 ? 1 : -1 };
   paintSpin();
   requestAnimationFrame(loop);
 }

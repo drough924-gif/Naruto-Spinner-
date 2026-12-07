@@ -3,73 +3,87 @@
 <head>
 <meta charset="UTF-8">
 <title>Naruto Character Wheel</title>
-<meta name="claude:search" content="A spin-the-wheel page that builds a Naruto character over 26 wheels: clan (48 clans), village, homeland, era, age, kekkei genkai, eyes (dojutsu), chakra nature and second nature, rank, sensei, fighting style, IQ, battle IQ, weapon, legendary weapon, ninja gear, signature jutsu, elemental jutsu, taijutsu move, forbidden jutsu, summon, sage mode, tailed beast, special trait and weakness, plus bonus wheels for how you got your eyes, Mangekyo power, Susanoo colour, Byakugan level, Rinnegan power and beast bond. You spin each wheel yourself with the SPIN button or by flicking it; it spins for 3.3 seconds and lands on your answer. At the end you see your full character. Black background, phone-style spinner like the wheel videos on TikTok.">
+<meta name="claude:search" content="A spin-the-wheel page that builds a Naruto character, made like the 27wheel-style TikTok wheel videos. You spin each wheel yourself (SPIN button, tap or flick); it spins about 4 seconds, shows ??? until it lands, and rare results have small slices. Results give stat points shown on a card (for example +2 Chakra, +3 Jutsu mastery). Wheels: clan, another clan, village, homeland, era, rank, age range then exact age, sensei, how many chakra natures then which ones, kekkei genkai, dojutsu with bonus Sharingan level, Mangekyo power, Susanoo colour, Byakugan level and Rinnegan power, summoning, Indra or Ashura, jinchuriki and beast bond, sage mode, fighting style, weapon, legendary weapon, ninja gear, signature, elemental and taijutsu jutsu, forbidden jutsu, special trait, weakness, then level wheels for weapon mastery, jutsu mastery, combat skill/taijutsu, IQ, battle IQ, strength/durability and speed. At the end you see your stats and a nickname such as The Swift Horizon.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
 <style>
-/* VOICE occasion: a fun phone spinner video, loud and simple
-   IDEA the spin-the-wheel clips people post: black screen, question pill, big landed name, huge wheel
-   PICTURE the wheel itself, filling the lower screen, spun by the player (button, tap or flick)
-   COLOUR pure black ground, white type, each wheel its own gradient (blue, green, purple, red, orange...)
+/* VOICE occasion: a TikTok wheel video you play yourself, loud and simple
+   IDEA the spin-the-wheel clips: black screen, small blue question pill, ??? until it lands, a big wheel, stat cards between spins
+   PICTURE the wheel, nearly full width, slices sized by how rare the result is
+   COLOUR pure black ground, white type, blue question text, each wheel its own colours
    TYPE the phone's own heavy system sans (SF Pro on iPhone)
-   LAYOUT phone: question, landed name, wheel, small controls; laptop: same column plus a "so far" list on the right */
-:root{color-scheme:dark;--bg:#000;--ink:#fff;--muted:#8e8e93;--chip:#1c1c1e;--line:#2c2c2e}
+   LAYOUT phone: emoji and question, result, points, wheel, controls; laptop: same column plus a "so far" list */
+:root{color-scheme:dark;--bg:#000;--ink:#fff;--muted:#8e8e93;--chip:#1c1c1e;--line:#2c2c2e;--q:#3d9bff}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0;background:var(--bg);color:var(--ink)}
 body{font:16px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .app{height:100%;display:grid;grid-template-columns:minmax(0,1fr)}
-.stage{height:100%;display:flex;flex-direction:column;align-items:center;padding:max(12px,env(safe-area-inset-top)) 16px max(10px,env(safe-area-inset-bottom));min-height:0}
+.stage{height:100%;display:flex;flex-direction:column;align-items:center;padding:max(14px,env(safe-area-inset-top)) 12px max(10px,env(safe-area-inset-bottom));min-height:0}
 .head{display:grid;justify-items:center;text-align:center;width:100%;flex:none}
-.emoji{flex:none;font-size:clamp(38px,6.5vh,58px);line-height:1;margin-bottom:-16px;position:relative;z-index:1;filter:drop-shadow(0 4px 6px rgba(0,0,0,.6))}
-.pill{flex:none;background:var(--chip);border-radius:20px;padding:18px 26px 13px;font-weight:800;font-size:clamp(24px,4.4vh,38px);letter-spacing:-.01em;line-height:1.1;max-width:100%;white-space:nowrap;overflow:hidden}
-.labelbox{font-size:clamp(34px,7vh,62px);height:1.2em;width:100%;margin-top:clamp(10px,2.2vh,22px);display:grid;place-items:center;overflow:hidden}
-.label{font-weight:800;line-height:1.1;letter-spacing:-.015em;white-space:nowrap;max-width:100%;text-shadow:0 2px 12px rgba(255,255,255,.12)}
-.label.pop{animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+.emoji{flex:none;font-size:clamp(30px,4.6vh,42px);line-height:1;margin-bottom:-8px;position:relative;z-index:1;filter:drop-shadow(0 3px 5px rgba(0,0,0,.6))}
+.pill{flex:none;background:var(--chip);border-radius:14px;padding:11px 18px 9px;font-weight:700;font-size:clamp(16px,2.4vh,21px);color:var(--q);line-height:1.15;max-width:100%;white-space:nowrap;overflow:hidden}
+.labelbox{font-size:clamp(26px,4.2vh,36px);height:1.25em;width:100%;margin-top:clamp(8px,1.6vh,14px);display:grid;place-items:center;overflow:hidden}
+.label{font-weight:800;line-height:1.15;letter-spacing:-.01em;white-space:nowrap;max-width:100%}
+.label.pop{animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
 @keyframes pop{0%{transform:scale(.7)}100%{transform:scale(1)}}
-.wheelbox{flex:1;min-height:0;width:100%;display:grid;place-items:center;position:relative;padding:8px 0}
+.pts{height:clamp(30px,4.4vh,38px);font-weight:800;font-size:clamp(22px,3.4vh,30px);line-height:1.3;white-space:nowrap;overflow:hidden;max-width:100%}
+.pts.small{font-size:clamp(15px,2.2vh,18px);color:var(--muted);padding-top:6px}
+.wheelbox{flex:1;min-height:0;width:100%;display:grid;place-items:center;position:relative;padding:4px 0}
 .wheelbox canvas{display:block;cursor:grab;touch-action:none;user-select:none}
-.wheelbox.swap canvas{animation:swap .45s cubic-bezier(.2,1.2,.4,1)}
-@keyframes swap{from{transform:scale(.8) rotate(-25deg);opacity:0}}
-.controls{flex:none;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;padding-top:4px}
+.wheelbox.swap canvas{animation:swap .4s cubic-bezier(.2,1.2,.4,1)}
+@keyframes swap{from{transform:scale(.85) rotate(-20deg);opacity:0}}
+.bonus{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);margin:0 auto;width:min(100%,440px);background:rgba(10,10,12,.9);border-radius:18px;padding:22px 16px;text-align:center;font-weight:900;font-size:clamp(22px,3.6vh,30px);line-height:1.2;text-shadow:0 2px 0 #000,0 0 6px #000;opacity:0;visibility:hidden;pointer-events:none}
+.bonus.on{opacity:1;visibility:visible;animation:pop .4s cubic-bezier(.2,1.5,.4,1)}
+.bonus .say{margin-top:14px;font-size:.92em}
+.bonus .up{color:#7dffa1}.bonus .down{color:#ff6b7d}
+.controls{flex:none;display:flex;gap:10px;align-items:center;justify-content:center;padding-top:4px}
 .ctl{width:48px;height:48px;border-radius:50%;background:var(--chip);border:1px solid var(--line);display:grid;place-items:center;padding:0}
 .ctl:hover{background:#2c2c2e}
 .ctl svg{width:22px;height:22px}
-.prog{flex:none;color:var(--muted);font-weight:700;font-size:14px;text-align:center;white-space:nowrap;padding-top:6px}
-.prog b{color:#ffd60a}
 .ctl.armed{background:#ff375f;border-color:#ff375f}
-.spinbtn{min-width:160px;height:58px;padding:0 34px;border-radius:29px;border:0;background:#fff;color:#000;font-weight:900;font-size:23px;letter-spacing:.08em;transition:transform .08s,opacity .2s}
+.spinbtn{min-width:150px;height:54px;padding:0 30px;border-radius:27px;border:0;background:#fff;color:#000;font-weight:900;font-size:22px;letter-spacing:.08em;transition:transform .08s,opacity .2s}
 .spinbtn:active:not(:disabled){transform:scale(.95)}
 .spinbtn:disabled{opacity:.3;cursor:default}
+.prog{flex:none;color:var(--muted);font-weight:700;font-size:13px;text-align:center;white-space:nowrap;padding-top:6px}
+.prog b{color:#ffd60a}
 .side{display:none}
 .end{display:none;width:100%;max-width:560px;flex:1;min-height:0;flex-direction:column;align-items:center;padding-top:6px}
 .app.done .head,.app.done .wheelbox,.app.done .controls,.app.done .prog,.app.done .side{display:none}
 .app.done{grid-template-columns:minmax(0,1fr)}
 .app.done .end{display:flex}
-.card{width:100%;margin-top:18px;background:#0f0f10;border:1px solid var(--line);border-radius:20px;padding:6px 16px;overflow-y:auto;min-height:0}
+.nick{flex:none;font-weight:900;font-size:clamp(20px,3.2vh,26px);text-align:center;line-height:1.25;margin-top:14px;max-width:100%}
+.card{width:100%;margin-top:14px;background:#0f0f10;border:1px solid var(--line);border-radius:20px;padding:6px 16px;overflow-y:auto;min-height:0}
+.stats{padding:8px 0 10px;border-bottom:1px solid #1f1f22}
+.st{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 2.6em;gap:10px;align-items:center;padding:4px 0}
+.st .k{color:#d1d1d6;font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st .bar{height:10px;background:#1f1f22;border-radius:5px;overflow:hidden}
+.st .bar i{display:block;height:100%;border-radius:5px;background:var(--q)}
+.st .n{font-weight:900;font-size:16px;text-align:right}
 .row{display:grid;grid-template-columns:2em minmax(0,7.5em) minmax(0,1fr);gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid #1f1f22}
 .row:last-child{border-bottom:0}
-.row .e{font-size:22px;text-align:center}
-.row .k{color:var(--muted);font-weight:700;font-size:15px}
-.row .v{font-weight:800;font-size:19px}
+.row .e{font-size:20px;text-align:center}
+.row .k{color:var(--muted);font-weight:700;font-size:14px}
+.row .v{font-weight:800;font-size:17px}
 .row.wait .v{color:#3a3a3c}
-.endbtns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;padding:16px 0 4px;flex:none}
-.btn{min-height:52px;padding:12px 26px;border-radius:26px;border:0;font-weight:800;font-size:18px;background:var(--chip);border:1px solid var(--line)}
+.endbtns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;padding:14px 0 4px;flex:none}
+.btn{min-height:52px;padding:12px 26px;border-radius:26px;font-weight:800;font-size:18px;background:var(--chip);border:1px solid var(--line)}
 .btn.main{background:#fff;color:#000;border-color:#fff}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#fff;color:#000;font-weight:800;padding:10px 18px;border-radius:20px;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media(min-width:900px){
-  .app{grid-template-columns:minmax(0,1fr) 320px}
+  .app{grid-template-columns:minmax(0,1fr) 330px}
   .side{display:flex;flex-direction:column;height:100%;padding:24px 20px 20px 0;min-height:0}
   .side h2{margin:0 0 4px;font-size:22px;font-weight:800}
   .side .card{margin-top:10px;flex:1}
   .side .row{grid-template-columns:1.8em minmax(0,1fr);row-gap:0;padding:6px 0}
   .side .row .k{grid-column:2;font-size:13px}
-  .side .row .v{grid-column:2;font-size:17px}
+  .side .row .v{grid-column:2;font-size:16px}
   .side .row .e{grid-row:1/3}
 }
-@media(prefers-reduced-motion:reduce){.label.pop,.wheelbox.swap canvas{animation:none}}
+@media(prefers-reduced-motion:reduce){.label.pop,.wheelbox.swap canvas,.bonus.on{animation:none}}
 </style>
 </head>
 <body>
@@ -78,11 +92,13 @@ button:focus-visible{outline:2px solid #fff;outline-offset:3px}
     <div class="head">
       <div class="emoji" id="emoji" aria-hidden="true">🏡</div>
       <div class="pill" id="pill">Your Clan?</div>
-      <div class="labelbox" id="labelbox"><div class="label" id="label">&nbsp;</div></div>
-      <div class="sr" id="sr" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></div>
+      <div class="labelbox" id="labelbox"><div class="label" id="label">???</div></div>
+      <div class="pts" id="pts"></div>
+      <div class="sr" id="sr" aria-live="polite"></div>
     </div>
     <div class="wheelbox" id="box">
       <canvas id="wheel" role="img" aria-label="Spinning wheel"></canvas>
+      <div class="bonus" id="bonus" aria-hidden="true"></div>
     </div>
     <div class="controls">
       <button class="ctl" id="mute" aria-label="Mute sound"></button>
@@ -93,6 +109,7 @@ button:focus-visible{outline:2px solid #fff;outline-offset:3px}
     <section class="end" id="end" aria-label="Your character">
       <div class="emoji" aria-hidden="true">📜</div>
       <div class="pill" style="color:#ffd60a">Your Character</div>
+      <div class="nick" id="nick"></div>
       <div class="card" id="endlist"></div>
       <div class="endbtns">
         <button class="btn main" id="again">Spin again</button>
@@ -108,6 +125,7 @@ button:focus-visible{outline:2px solid #fff;outline-offset:3px}
 <div class="toast" id="toast" role="status"></div>
 <script>
 {
+// ── Data ────────────────────────────────────────────────────
 const PAL = {
   blue: ['#a9d8ff', '#3b8cff', '#1546d1', '#0b1d6e', '#2c39b8', '#6b8dff'],
   green: ['#b6f5cf', '#34d17c', '#12804b', '#08402a', '#1fa463', '#7be3a6'],
@@ -121,94 +139,192 @@ const PAL = {
   steel: ['#eef2f7', '#9aa8bd', '#4a5568', '#10151f', '#6b7a90', '#cdd5e1'],
   cyan: ['#b0f0ff', '#3fd0ff', '#2563eb', '#1a174a', '#7c3aed', '#c7b8ff'],
   gold: ['#fff0a3', '#ffcc00', '#ff5a1f', '#5a0a0a', '#a020f0', '#ffb3f5'],
-  pink: ['#ffd1ec', '#ff5fb8', '#c2185b', '#4a0626', '#ff8fab', '#ffe0f0'],
   sea: ['#c3f8ff', '#2ec5ff', '#0077b6', '#03045e', '#00b4d8', '#90e0ef'],
   rose: ['#ffe4e6', '#fb7185', '#be123c', '#4c0519', '#f43f5e', '#fecdd3'],
   sand: ['#fff3c4', '#f4c542', '#b7791f', '#4a3200', '#e0a82e', '#ffe08a'],
   night: ['#e0e7ff', '#818cf8', '#4338ca', '#1e1b4b', '#6366f1', '#c7d2fe'],
   mint: ['#d1fae5', '#10b981', '#047857', '#022c22', '#34d399', '#a7f3d0'],
+  olive: ['#e2df8a', '#b3b03f', '#77761f', '#3d3d10', '#9c9a2e', '#cfcc6a'],
+  multi: ['#e23b3b', '#8b1d2c', '#5a8f29', '#2a9d8f', '#3fa7c9', '#d4a017'],
+  dark: ['#3a3a3c', '#2c2c2e', '#48484a', '#1c1c1e', '#636366', '#2c2c2e'],
 };
-const MS = /Mangeky|Rinne Sharingan|Sharingan \+ Rinnegan/;
+const STATS = { str: 'Strength/Durability', spd: 'Speed', chk: 'Chakra', jut: 'Jutsu mastery', tai: 'Taijutsu', gen: 'Genjutsu', iq: 'IQ', wep: 'Weapon mastery' };
+const MS = /Mangeky|EMS|Rinne Sharingan/;
+// big "No/None" slice first, every other result its own small slice
+const withNone = (none, weight, list) => [[none, weight], ...list];
+
 const WHEELS = [
-  { id: 'clan', q: 'Your Clan?', e: '🏡', pal: 'blue',
-    items: ['Uchiha', 'Senju', 'Uzumaki', 'Hyūga', 'Nara', 'Akimichi', 'Yamanaka', 'Aburame', 'Inuzuka', 'Sarutobi', 'Shimura', 'Hatake', 'Kaguya', 'Hōzuki', 'Yuki', 'Chinoike', 'Fūma', 'Iburi', 'Kurama', 'Ōtsutsuki', 'Hagoromo', 'Hamura', 'Lee', 'Namikaze', 'Kamizuru', 'Hoshigaki', 'Kazahana', 'Tsuchigumo', 'Jūgo’s Clan', 'Haruno', 'Mitarashi', 'Yūhi', 'Umino', 'Momochi', 'Kurosuki', 'Shiranui', 'Gekkō', 'Morino', 'Yakushi', 'Hagane', 'Kamizuki', 'Ryūjin', 'Kurogane', 'Hoshikage', 'Akatora', 'Tsukishiro', 'Unknown clan', 'No clan'] },
-  { id: 'village', q: 'Your Village?', e: '🍃', pal: 'green',
-    items: ['Konoha (Leaf)', 'Suna (Sand)', 'Kiri (Mist)', 'Kumo (Cloud)', 'Iwa (Stone)', 'Ame (Rain)', 'Oto (Sound)', 'Kusa (Grass)', 'Taki (Waterfall)', 'Uzushio (Whirlpool)', 'Hoshi (Star)', 'Yuga (Hot Water)', 'Shimo (Frost)', 'Yuki (Snow)', 'Tani (Valley)', 'Sora (Sky)', 'Samurai (Iron)', 'Akatsuki', 'Kara', 'Root (Ne)', 'Independent ninja', 'Rogue ninja', 'Moon (Ōtsutsuki)', 'Lost village'] },
-  { id: 'land', q: 'Your Homeland?', e: '🗺️', pal: 'sand',
-    items: ['Land of Fire', 'Land of Wind', 'Land of Water', 'Land of Lightning', 'Land of Earth', 'Land of Rain', 'Land of Rice Fields', 'Land of Grass', 'Land of Waterfalls', 'Land of Whirlpools', 'Land of Hot Water', 'Land of Frost', 'Land of Snow', 'Land of Iron', 'Land of Tea', 'Land of Waves', 'Land of Rivers', 'Land of Birds', 'Land of Vegetables', 'Land of Demons', 'Land of Bears', 'Land of Sky', 'The Moon'] },
-  { id: 'era', q: 'Your Era?', e: '⏳', pal: 'steel',
-    items: ['Warring States', 'Village Founding', 'First Shinobi War', 'Second Shinobi War', 'Third Shinobi War', 'Naruto Part 1', 'Shippūden', 'Fourth Great War', 'The Last (Moon)', 'Boruto era', 'Two Blue Vortex', 'Age of Kaguya'] },
-  { id: 'age', q: 'Your Age?', e: '🎂', pal: 'rose',
-    items: ['8 years', '10 years', '12 years', '13 years', '14 years', '16 years', '17 years', '19 years', '22 years', '26 years', '30 years', '35 years', '45 years', '60 years', '80 years', 'Immortal'] },
-  { id: 'kg', q: 'Your Kekkei Genkai?', e: '🧬', pal: 'purple',
-    items: ['None', 'Wood Release', 'Ice Release', 'Lava Release', 'None', 'Boil Release', 'Storm Release', 'Explosion Release', 'Magnet Release', 'None', 'Scorch Release', 'Swift Release', 'Dark Release', 'Steel Release', 'None', 'Crystal Release', 'Dead Bone Pulse', 'Sage Transformation', 'Dust Release', 'None', 'Blaze Release', 'Yin–Yang Release', 'Mirror Release', 'Ash Release'] },
-  { id: 'eyes', q: 'Your Eyes?', e: '👁️', pal: 'red',
-    items: ['Normal eyes', 'One-Tomoe Sharingan', 'Two-Tomoe Sharingan', 'Three-Tomoe Sharingan', 'Normal eyes', 'Mangekyō Sharingan', 'Eternal Mangekyō', 'Byakugan', 'Normal eyes', 'Tenseigan', 'Rinnegan', 'Rinne Sharingan', 'Normal eyes', 'Ketsuryūgan', 'Jōgan', 'Senrigan', 'Normal eyes', 'Kokugan', 'Isshiki’s Dōjutsu', 'One Sharingan eye', 'Normal eyes', 'Sharingan + Byakugan', 'Sharingan + Rinnegan', 'Byakugan + Tenseigan', 'Mutant eye'] },
-  { id: 'eyesfrom', q: 'How You Got Your Eyes?', k: 'Got eyes by', e: '🩸', pal: 'rose', when: (v) => v('eyes') && v('eyes') !== 'Normal eyes',
-    items: ['Born with them', 'Inherited', 'Natural awakening', 'Transplant from a friend', 'Stolen in battle', 'Medical experiment', 'Rare mutation', 'Special awakening', 'Gift from a dying ninja', 'Orochimaru’s lab', 'Danzō’s Root', 'Ōtsutsuki karma'] },
-  { id: 'msp', q: 'Your Mangekyō Power?', e: '🌀', pal: 'red', when: (v) => MS.test(v('eyes')),
-    items: ['Amaterasu', 'Tsukuyomi', 'Kamui', 'Kotoamatsukami', 'Izanagi', 'Izanami', 'Kagutsuchi', 'Susanoo', 'Yasaka Magatama', 'Indra’s Arrow', 'Time Freeze', 'Blood Mirror', 'Shadow Gate', 'Infinite Tsukuyomi'] },
-  { id: 'susanoo', q: 'Your Susanoo Colour?', e: '👻', pal: 'violet', when: (v) => MS.test(v('eyes')),
-    items: ['Blue', 'Red', 'Purple', 'Green', 'Orange', 'Yellow', 'Black', 'White', 'Pink', 'Gold', 'Teal', 'Rainbow'] },
-  { id: 'byak', q: 'Your Byakugan Level?', e: '🔍', pal: 'steel', when: (v) => /Byakugan/.test(v('eyes')),
-    items: ['Normal Byakugan', 'Advanced Byakugan', 'Huge range (10 km)', 'Perfect perception', 'Chakra pathway vision', 'Gentle Fist genius', 'No blind spot', 'Tenseigan potential', 'Weak Byakugan', 'Sage-boosted sight'] },
-  { id: 'rinne', q: 'Your Rinnegan Power?', e: '🟣', pal: 'night', when: (v) => /Rinne/.test(v('eyes')),
-    items: ['Deva Path', 'Asura Path', 'Human Path', 'Animal Path', 'Preta Path', 'Naraka Path', 'Outer Path', 'All Six Paths', 'Amenotejikara', 'Limbo'] },
-  { id: 'nature', q: 'Your Chakra Nature?', e: '🔥', pal: 'orange',
-    items: ['Fire', 'Wind', 'Lightning', 'Earth', 'Water', 'Yin', 'Yang', 'Yin–Yang'] },
-  { id: 'nature2', q: 'Your Second Nature?', e: '🌪️', pal: 'sea',
-    items: ['None', 'Fire', 'Wind', 'None', 'Lightning', 'Earth', 'None', 'Water', 'Yin', 'Yang', 'All five natures'] },
-  { id: 'rank', q: 'Your Rank?', e: '🎖️', pal: 'teal',
-    items: ['Academy Student', 'Genin', 'Chūnin', 'Special Jōnin', 'Jōnin', 'Elite Jōnin', 'ANBU', 'ANBU Captain', 'Root Agent', 'Hunter-nin', 'Medical Ninja', 'Sensor Unit', 'Kage Candidate', 'Hokage', 'Kazekage', 'Mizukage', 'Raikage', 'Tsuchikage', 'Sannin', 'Legendary Shinobi', 'Missing-nin', 'Akatsuki', 'Seven Swordsmen', 'Guardian Ninja', 'Kara Inner', 'Samurai'] },
-  { id: 'sensei', q: 'Your Sensei?', e: '🥷', pal: 'violet',
-    items: ['Kakashi', 'Jiraiya', 'Tsunade', 'Orochimaru', 'Might Guy', 'Kurenai', 'Asuma', 'Minato', 'Itachi', 'Hiruzen', 'Killer B', 'Iruka', 'Yamato', 'Konohamaru', 'Naruto', 'Sasuke', 'Kabuto', 'Madara', 'Hashirama', 'Tobirama', 'Hagoromo', 'Kushina', 'Shisui', 'Obito', 'Nagato', 'Chiyo', 'Gaara', 'Ōnoki', 'A (Raikage)', 'Mei Terumī', 'Zabuza', 'Danzō', 'Shikamaru', 'Rock Lee', 'Sakura', 'Neji', 'Ebisu', 'Might Dai', 'Kisame', 'Fukasaku', 'Shino', 'Mū', 'Hanzō', 'Unknown master'] },
-  { id: 'style', q: 'Your Fighting Style?', e: '⚡', pal: 'gold',
-    items: ['Offensive', 'Defensive', 'Close-range', 'Long-range', 'Assassin', 'Tactical fighter', 'Support ninja', 'Medical ninja', 'Sensor ninja', 'All-rounder', 'Genjutsu specialist', 'Ninjutsu specialist', 'Taijutsu specialist', 'Weapon specialist', 'Sealing specialist', 'Puppet master', 'Barrier ninja', 'Tracker', 'Berserker', 'Trickster'] },
-  { id: 'iq', q: 'Your IQ?', e: '🧠', pal: 'cyan',
-    items: ['IQ 60', 'IQ 70', 'IQ 80', 'IQ 90', 'IQ 100', 'IQ 110', 'IQ 120', 'IQ 130', 'IQ 140', 'IQ 150', 'IQ 160', 'IQ 180', 'IQ 200', 'IQ 250'] },
-  { id: 'biq', q: 'Your Battle IQ?', e: '♟️', pal: 'mint',
+  { id: 'clan', q: 'Your Clan?', e: '🏡', pal: 'blue', items: ['Uchiha', 'Senju', 'Uzumaki', 'Hyūga', 'Nara', 'Akimichi', 'Yamanaka', 'Aburame', 'Inuzuka', 'Sarutobi', 'Shimura', 'Hatake', 'Kaguya', 'Hōzuki', 'Yuki', 'Chinoike', 'Fūma', 'Iburi', 'Kurama', 'Ōtsutsuki', 'Hagoromo', 'Hamura', 'Lee', 'Namikaze', 'Kamizuru', 'Hoshigaki', 'Kazahana', 'Tsuchigumo', 'Jūgo’s Clan', 'Haruno', 'Mitarashi', 'Yūhi', 'Umino', 'Momochi', 'Kurosuki', 'Shiranui', 'Gekkō', 'Morino', 'Yakushi', 'Hagane', 'Kamizuki', 'Ryūjin', 'Kurogane', 'Hoshikage', 'Akatora', 'Tsukishiro', 'Unknown clan', 'No clan'] },
+  { id: 'clan2', q: 'Another clan?', k: 'Another clan', e: '🧬', pal: 'blue', bon: 'clan',
+    items: (v) => withNone('No', 16, ['Uchiha', 'Senju', 'Uzumaki', 'Hyūga', 'Nara', 'Akimichi', 'Yamanaka', 'Aburame', 'Inuzuka', 'Sarutobi', 'Hatake', 'Kaguya', 'Hōzuki', 'Yuki', 'Namikaze', 'Ōtsutsuki'].filter((c) => c !== v('clan'))) },
+  { id: 'village', q: 'Your Village?', e: '🛖', pal: 'multi', items: ['Konoha (Leaf)', 'Suna (Sand)', 'Kiri (Mist)', 'Kumo (Cloud)', 'Iwa (Stone)', 'Ame (Rain)', 'Oto (Sound)', 'Kusa (Grass)', 'Taki (Waterfall)', 'Uzushio (Whirlpool)', 'Hoshi (Star)', 'Yuga (Hot Water)', 'Shimo (Frost)', 'Yuki (Snow)', 'Tani (Valley)', 'Sora (Sky)', 'Samurai (Iron)', 'Akatsuki', 'Kara', 'Root (Ne)', 'Independent ninja', 'Rogue ninja', 'Moon (Ōtsutsuki)', 'Lost village'] },
+  { id: 'land', q: 'Your Homeland?', e: '🗺️', pal: 'sand', items: ['Land of Fire', 'Land of Wind', 'Land of Water', 'Land of Lightning', 'Land of Earth', 'Land of Rain', 'Land of Rice Fields', 'Land of Grass', 'Land of Waterfalls', 'Land of Whirlpools', 'Land of Hot Water', 'Land of Frost', 'Land of Snow', 'Land of Iron', 'Land of Tea', 'Land of Waves', 'Land of Rivers', 'Land of Birds', 'Land of Vegetables', 'Land of Demons', 'Land of Bears', 'Land of Sky', 'The Moon'] },
+  { id: 'era', q: 'Your Era?', e: '⏳', pal: 'steel', items: ['Warring States', 'Village Founding', 'First Shinobi War', 'Second Shinobi War', 'Third Shinobi War', 'Naruto Part 1', 'Shippūden', 'Fourth Great War', 'The Last (Moon)', 'Boruto era', 'Two Blue Vortex', 'Age of Kaguya'] },
+  { id: 'rank', q: 'Rank?', e: '👑', pal: 'blue',
+    items: [['Academy Student', 3], ['Genin', 4], ['Chūnin', 4], ['Special Jōnin', 2], ['Jōnin', 3], ['Elite Jōnin', 1.2], ['ANBU', 2], ['ANBU Captain', 1], ['Root Agent', 1], ['Hunter-nin', 1], ['Medical Ninja', 1.5], ['Sensor Unit', 1.2], ['Guardian Ninja', 0.8], ['Samurai', 1], ['Missing-nin', 1.2], ['Akatsuki', 0.6], ['Seven Swordsmen', 0.6], ['Kara Inner', 0.5], ['Kage Candidate', 0.6], ['Hokage', 0.4], ['Kazekage', 0.4], ['Mizukage', 0.4], ['Raikage', 0.4], ['Tsuchikage', 0.4], ['Sannin', 0.4], ['Legendary Shinobi', 0.25]] },
+  { id: 'age', q: 'How old are you?', k: 'Age', e: '🔢', roll: true,
+    colors: { '0-15': '#e23b3b', '15-30': '#f26b3a', '30-40': '#8cc63f', '40-50': '#4aa3df', '50-60': '#2e5fd6', '60-80': '#7b3fd1', '80-100': '#9b2fae', '100+': '#d6338a' },
+    items: [['0-15', 3], ['15-30', 4], ['30-40', 3], ['40-50', 2], ['50-60', 1.5], ['60-80', 1.2], ['80-100', 0.8], ['100+', 0.5]] },
+  { id: 'sensei', q: 'Your Sensei?', e: '🧑‍🏫', pal: 'lime', items: ['Kakashi', 'Jiraiya', 'Tsunade', 'Orochimaru', 'Might Guy', 'Kurenai', 'Asuma', 'Minato', 'Itachi', 'Hiruzen', 'Killer B', 'Iruka', 'Yamato', 'Konohamaru', 'Naruto', 'Sasuke', 'Kabuto', 'Madara', 'Hashirama', 'Tobirama', 'Hagoromo', 'Kushina', 'Shisui', 'Obito', 'Nagato', 'Chiyo', 'Gaara', 'Ōnoki', 'A (Raikage)', 'Mei Terumī', 'Zabuza', 'Danzō', 'Shikamaru', 'Rock Lee', 'Sakura', 'Neji', 'Ebisu', 'Might Dai', 'Kisame', 'Fukasaku', 'Shino', 'Mū', 'Hanzō', 'Unknown master'] },
+  { id: 'ncount', q: 'Chakra natures?', k: 'How many natures', e: '🔥', pal: 'blue',
+    items: [['1', 10], ['2', 6], ['3', 3], ['4', 1.2], ['5', 0.5]] },
+  { id: 'nature', q: 'Which chakra natures?', k: 'Chakra natures', e: '🔥', repeat: (v) => Number(v('ncount')) || 1,
+    colors: { Earth: '#6b3410', Wind: '#bdbdbd', Yin: '#16163a', Water: '#2a2ad8', Fire: '#e01414', Lightning: '#f0e000', Yang: '#25255e' },
+    items: ['Earth', 'Wind', 'Yin', 'Water', 'Fire', 'Lightning', 'Yang'] },
+  { id: 'kg', q: 'Kekkei Genkai?', e: '🧬', pal: 'violet', items: withNone('No Kekkei Genkai', 18, ['Wood Release', 'Ice Release', 'Lava Release', 'Boil Release', 'Storm Release', 'Explosion Release', 'Magnet Release', 'Scorch Release', 'Swift Release', 'Dark Release', 'Steel Release', 'Crystal Release', 'Dead Bone Pulse', 'Sage Transformation', 'Dust Release', 'Blaze Release', 'Yin–Yang Release', 'Mirror Release', 'Ash Release']) },
+  { id: 'eyes', q: 'Dōjutsu?', k: 'Eyes', e: '👁️', pal: 'red',
+    items: (v) => {
+      const has = (c) => v('clan') === c || v('clan2') === c;
+      const w = { 'None': 14, 'Sharingan': 3, 'Byakugan': 2, 'Ketsuryūgan': 1, 'Mutant eye': 0.8, 'Rinnegan': 0.4, 'Tenseigan': 0.4, 'Jōgan': 0.4, 'Senrigan': 0.4, 'Kokugan': 0.4, 'Isshiki’s Dōjutsu': 0.3, 'Sharingan + Byakugan': 0.3, 'Byakugan + Tenseigan': 0.2, 'Sharingan + Rinnegan': 0.2 };
+      if (has('Uchiha')) Object.assign(w, { 'Sharingan': 16, 'None': 4, 'Sharingan + Rinnegan': 0.6 });
+      if (has('Hatake')) w['Sharingan'] = Math.max(w['Sharingan'], 5);
+      if (has('Hyūga')) Object.assign(w, { 'Byakugan': 16, 'None': 4, 'Byakugan + Tenseigan': 0.6 });
+      if (has('Chinoike')) Object.assign(w, { 'Ketsuryūgan': 12, 'None': 4 });
+      if (has('Ōtsutsuki') || has('Hagoromo') || has('Hamura')) Object.assign(w, { 'Rinnegan': 3, 'Tenseigan': 2, 'Byakugan': 4, 'Kokugan': 2, 'Isshiki’s Dōjutsu': 2 });
+      return Object.entries(w);
+    } },
+  { id: 'eyesfrom', q: 'How You Got Your Eyes?', k: 'Got eyes by', e: '🩸', pal: 'rose', when: (v) => v('eyes') && v('eyes') !== 'None', items: ['Born with them', 'Inherited', 'Natural awakening', 'Transplant from a friend', 'Stolen in battle', 'Medical experiment', 'Rare mutation', 'Special awakening', 'Gift from a dying ninja', 'Orochimaru’s lab', 'Danzō’s Root', 'Ōtsutsuki karma'] },
+  { id: 'shar', q: 'Sharingan', k: 'Sharingan', e: '🔴', pal: 'red', when: (v) => /Sharingan/.test(v('eyes')),
+    items: [['1 Tomoe', 5], ['2 Tomoe', 5], ['3 Tomoe', 5], ['Mangekyō Sharingan', 3], ['EMS', 0.8], ['Rinne Sharingan', 0.2]] },
+  { id: 'msp', q: 'Your Mangekyō Power?', e: '🌀', pal: 'red', when: (v) => MS.test(v('shar')), items: ['Amaterasu', 'Tsukuyomi', 'Kamui', 'Kotoamatsukami', 'Izanagi', 'Izanami', 'Kagutsuchi', 'Susanoo', 'Yasaka Magatama', 'Indra’s Arrow', 'Time Freeze', 'Blood Mirror', 'Shadow Gate', 'Infinite Tsukuyomi'] },
+  { id: 'susanoo', q: 'Your Susanoo Colour?', e: '👻', pal: 'violet', when: (v) => MS.test(v('shar')), items: ['Blue', 'Red', 'Purple', 'Green', 'Orange', 'Yellow', 'Black', 'White', 'Pink', 'Gold', 'Teal', 'Rainbow'] },
+  { id: 'byak', q: 'Your Byakugan Level?', e: '🔍', pal: 'steel', when: (v) => /Byakugan/.test(v('eyes')), items: ['Normal Byakugan', 'Advanced Byakugan', 'Huge range (10 km)', 'Perfect perception', 'Chakra pathway vision', 'Gentle Fist genius', 'No blind spot', 'Tenseigan potential', 'Weak Byakugan', 'Sage-boosted sight'] },
+  { id: 'rinne', q: 'Your Rinnegan Power?', e: '🟣', pal: 'night', when: (v) => /Rinnegan/.test(v('eyes')) || v('shar') === 'Rinne Sharingan', items: ['Deva Path', 'Asura Path', 'Human Path', 'Animal Path', 'Preta Path', 'Naraka Path', 'Outer Path', 'All Six Paths', 'Amenotejikara', 'Limbo'] },
+  { id: 'summon', q: 'Summoning?', k: 'Summon', e: '🐸', pal: 'lime', items: withNone('No Summon', 14, ['Toads', 'Snakes', 'Slugs', 'Ninja Dogs', 'Monkey King Enma', 'Hawks', 'Crows', 'Salamander', 'Giant Spiders', 'Tortoise', 'Weasels', 'Giant Clam', 'Chameleon', 'Eagles', 'Wolves', 'Ninja Cats', 'Centipede', 'Rhino', 'Giant Panda', 'Giant Bird', 'Sharks', 'Bees', 'Baku', 'King of Hell', 'Dragon']) },
+  { id: 'indra', q: 'Indra or Ashura?', e: '☯️', colors: { None: '#3a3a3c', Indra: '#d62424', Ashura: '#1f3a93', Both: '#8e8e93' },
+    items: [['None', 10], ['Indra', 2], ['Ashura', 2], ['Both', 0.25]] },
+  { id: 'beast', q: 'Jinchūriki?', k: 'Tailed beast', e: '🦊',
+    colors: { 'No': '#d23a2f', 'One tail': '#e8743b', 'Two tails': '#7cb342', 'Three tails': '#4a90c2', 'Four tails': '#3f51b5', 'Five tails': '#8e24aa', 'Six tails': '#d81b60', 'Seven tails': '#ad1457', 'Eight tails': '#5d5d63', 'Nine tails': '#ff8f00', 'Ten tails': '#9e9e9e' },
+    items: [['No', 20], ['One tail', 3], ['Two tails', 2.6], ['Three tails', 2.3], ['Four tails', 2], ['Five tails', 1.7], ['Six tails', 1.4], ['Seven tails', 1.1], ['Eight tails', 0.8], ['Nine tails', 0.5], ['Ten tails', 0.15]] },
+  { id: 'bond', q: 'Your Beast Bond?', e: '🤝', pal: 'orange', when: (v) => v('beast') && v('beast') !== 'No', items: ['Best friends', 'Full control', 'Partial control', 'Hates you', 'Rampages', 'Chakra cloak only', 'Version 2', 'Tailed Beast Mode', 'Perfect Jinchūriki', 'Sealed & silent'] },
+  { id: 'sage', q: 'Sage Mode?', e: '🧘', pal: 'mint', items: withNone('No Sage Mode', 14, ['Toad Sage Mode', 'Snake Sage Mode', 'Slug Sage Mode', 'Perfect Sage Mode', 'Imperfect Sage Mode', 'Sage Transformation', 'Six Paths Sage Mode', 'Curse Mark Lv 1', 'Curse Mark Lv 2', 'Unique Sage Mode']) },
+  { id: 'style', q: 'Your Fighting Style?', e: '⚡', pal: 'gold', items: ['Offensive', 'Defensive', 'Close-range', 'Long-range', 'Assassin', 'Tactical fighter', 'Support ninja', 'Medical ninja', 'Sensor ninja', 'All-rounder', 'Genjutsu specialist', 'Ninjutsu specialist', 'Taijutsu specialist', 'Weapon specialist', 'Sealing specialist', 'Puppet master', 'Barrier ninja', 'Tracker', 'Berserker', 'Trickster'] },
+  { id: 'weapon', q: 'Your Weapon?', e: '⚔️', pal: 'steel', items: ['Kunai', 'Shuriken', 'Katana', 'Tantō', 'Twin blades', 'Scythe', 'Bō staff', 'Ninja wire', 'Explosive tags', 'Chakra blades', 'Senbon', 'Kusarigama', 'Nunchaku', 'Bow & arrows', 'Iron claws', 'Giant fan', 'Puppets', 'Giant Shuriken', 'Shinobi Gauntlet', 'No weapon'] },
+  { id: 'legend', q: 'Legendary Weapon?', e: '🗡️', pal: 'gold', items: withNone('None', 14, ['Kubikiribōchō', 'Samehada', 'Kiba Blades', 'Hiramekarei', 'Kabutowari', 'Nuibari', 'Shibuki', 'Kusanagi Sword', 'Totsuka Sword', 'Thunder God Sword', 'Seven-Star Sword', 'Bashōsen', 'Gunbai Fan', 'Adamantine Staff', 'Triple Scythe', 'Trench Knives', 'Benihisago', 'Kōkinjō']) },
+  { id: 'gear', q: 'Your Ninja Gear?', e: '🎒', pal: 'lime', items: ['Smoke bombs', 'Flash bombs', 'Soldier pills', 'Medical kit', 'Sealing scrolls', 'Caltrops', 'Seal-marked kunai', 'Spare wire', 'Food pills', 'Chakra pills', 'Poison senbon', 'Summoning scroll', 'Kote gauntlet', 'Hidden blade', 'Explosive clay', 'Ninja map'] },
+  { id: 'jutsu', q: 'Your Signature Jutsu?', e: '💫', pal: 'cyan', items: ['Rasengan', 'Chidori', 'Shadow Clone', 'Amaterasu', 'Flying Thunder God', 'Eight Gates', 'Shadow Possession', 'Rasenshuriken', 'Kamui', 'Almighty Push', 'Susanoo', 'Tsukuyomi', 'Kirin', 'Edo Tensei', 'Truth-Seeking Balls', 'Mind Transfer', 'Sand Coffin', 'Wood Dragon', 'Chibaku Tensei', 'Insect Swarm', 'Mystical Palm', 'Hundred Healings', 'Sexy Jutsu', 'Body Flicker', 'Sage Rasengan', 'Tailed Beast Bomb'] },
+  { id: 'elem', q: 'Your Elemental Jutsu?', e: '🌊', pal: 'sea', items: ['Fireball Jutsu', 'Phoenix Flower', 'Fire Annihilation', 'Dragon Flame', 'Fire Dragon', 'Water Dragon', 'Water Prison', 'Hiding in Mist', 'Shark Bomb', 'Water Wall', 'Wind Scythe', 'Vacuum Blast', 'Wind Bullet', 'Great Breakthrough', 'Earth Wall', 'Earth Spikes', 'Mud River', 'Earth Golem', 'Lightning Hound', 'Lightning Blade', 'False Darkness', 'Lightning Armor', 'Ice Mirrors', 'Wood Clone'] },
+  { id: 'taijutsu', q: 'Your Taijutsu Move?', e: '👊', pal: 'ember', items: ['Leaf Hurricane', 'Dynamic Entry', 'Hidden Lotus', 'Primary Lotus', 'Morning Peacock', 'Daytime Tiger', 'Evening Elephant', 'Night Guy', 'Gentle Fist', '64 Palms', 'Rotation', 'Human Bullet Tank', 'Fang Over Fang', 'Drunken Fist', 'Strong Fist', 'Lion Combo', 'Leaf Gale', 'Heavenly Kick'] },
+  { id: 'forbid', q: 'Forbidden Jutsu?', e: '☠️', pal: 'night', items: withNone('None', 12, ['Edo Tensei', 'Reaper Death Seal', 'Gate of Death', 'Izanagi', 'Izanami', 'Earth Grudge Fear', 'Jashin Curse', 'Human Puppet', 'Life Reincarnation', 'Multi Shadow Clone', 'Living Corpse Rebirth', 'Infinite Tsukuyomi', 'Chibaku Tensei', 'Soul Swap']) },
+  { id: 'trait', q: 'Your Special Trait?', e: '🌟', pal: 'gold', items: ['Genius', 'Natural prodigy', 'Huge chakra', 'Perfect chakra control', 'Fast regeneration', 'Enhanced senses', 'High pain tolerance', 'Photographic memory', 'Tactical talent', 'Strong life force', 'Iron body', 'Super speed', 'Sage potential', 'Curse Mark ready', 'Adaptable', 'Unique bloodline', 'No special trait', 'Unbreakable will', 'Lucky', 'Sensor type', 'Hard worker'] },
+  { id: 'weak', q: 'Your Weakness?', e: '💔', pal: 'rose', items: ['Low chakra', 'Bad chakra control', 'No genjutsu talent', 'Hot-headed', 'Overconfident', 'Afraid of blood', 'Bad eyesight', 'Slow', 'Weak body', 'Can’t mold chakra', 'Lazy', 'Eye strain', 'Short lifespan', 'Tires fast', 'Sickness', 'Bad at teamwork', 'Too trusting', 'Haunted by the past', 'Gets lost', 'Can’t swim'] },
+  // Level wheels: the further along the list, the more points (the end slices are the rarest)
+  { id: 'wm', q: 'Weapon mastery', e: '🗡️', pal: 'multi', stat: 'wep', level: true,
+    items: [['No talent', 2], ['Learning', 3], ['Average', 4], ['Solid', 4], ['Talented', 3], ['Expert', 2], ['Mastered', 1.2], ['Legendary', 0.4]] },
+  { id: 'jm', q: 'Jutsu Mastery', e: '📜', pal: 'blue', stat: 'jut', level: true,
+    items: [['No talent', 2], ['Learning', 3], ['Amateur', 3], ['Solid', 4], ['Talented', 3], ['Mighty', 2.5], ['Expert', 2], ['Almost perfect', 1], ['Perfect', 0.3]] },
+  { id: 'cs', q: 'Combat skill/Tai Jutsu', k: 'Combat skill', e: '🥋', pal: 'olive', stat: 'tai', level: true,
+    items: [['Unskilled', 2], ['Learning', 3], ['Amateur', 3], ['Solid', 4], ['Advanced', 3], ['Expert', 2.5], ['Pro', 2], ['Gladiator', 1], ['Complete master', 0.3]] },
+  { id: 'gj', q: 'Genjutsu skill', e: '🌀', pal: 'red', stat: 'gen', level: true,
+    items: [['None at all', 2], ['Weak', 3], ['Basic', 4], ['Decent', 4], ['Good', 3], ['Strong', 2], ['Master', 1], ['Illusion god', 0.3]] },
+  { id: 'cr', q: 'Chakra reserves', e: '💧', pal: 'sea', stat: 'chk', level: true,
+    items: [['Tiny', 2], ['Low', 3], ['Average', 4], ['Above average', 4], ['Large', 3], ['Huge', 2], ['Kage level', 1], ['Tailed Beast level', 0.3]] },
+  { id: 'iq', q: 'IQ', e: '🧠', pal: 'violet', stat: 'iq', level: true,
+    items: [['Brain dead', 0.6], ['Under average IQ', 3], ['Average IQ', 4], ['Above average', 4], ['High IQ', 3], ['Strategist', 2], ['Genius', 1.2], ['The thinker', 0.5]] },
+  { id: 'biq', q: 'Battle IQ', e: '♟️', pal: 'mint', stat: 'iq', level: true, max: 4,
     items: ['1/10', '2/10', '3/10', '4/10', '5/10', '6/10', '7/10', '8/10', '9/10', '10/10'] },
-  { id: 'weapon', q: 'Your Weapon?', e: '⚔️', pal: 'steel',
-    items: ['Kunai', 'Shuriken', 'Katana', 'Tantō', 'Twin blades', 'Scythe', 'Bō staff', 'Ninja wire', 'Explosive tags', 'Chakra blades', 'Senbon', 'Kusarigama', 'Nunchaku', 'Bow & arrows', 'Iron claws', 'Giant fan', 'Puppets', 'Giant Shuriken', 'Shinobi Gauntlet', 'No weapon'] },
-  { id: 'legend', q: 'Your Legendary Weapon?', e: '🗡️', pal: 'gold',
-    items: ['None', 'Kubikiribōchō', 'Samehada', 'Kiba Blades', 'Hiramekarei', 'Kabutowari', 'Nuibari', 'Shibuki', 'None', 'Kusanagi Sword', 'Totsuka Sword', 'Thunder God Sword', 'Seven-Star Sword', 'Bashōsen', 'None', 'Gunbai Fan', 'Adamantine Staff', 'Triple Scythe', 'Trench Knives', 'Benihisago', 'Kōkinjō'] },
-  { id: 'gear', q: 'Your Ninja Gear?', e: '🎒', pal: 'lime',
-    items: ['Smoke bombs', 'Flash bombs', 'Soldier pills', 'Medical kit', 'Sealing scrolls', 'Caltrops', 'Seal-marked kunai', 'Spare wire', 'Food pills', 'Chakra pills', 'Poison senbon', 'Summoning scroll', 'Kote gauntlet', 'Hidden blade', 'Explosive clay', 'Ninja map'] },
-  { id: 'jutsu', q: 'Your Signature Jutsu?', e: '💫', pal: 'cyan',
-    items: ['Rasengan', 'Chidori', 'Shadow Clone', 'Amaterasu', 'Flying Thunder God', 'Eight Gates', 'Shadow Possession', 'Rasenshuriken', 'Kamui', 'Almighty Push', 'Susanoo', 'Tsukuyomi', 'Kirin', 'Edo Tensei', 'Truth-Seeking Balls', 'Mind Transfer', 'Sand Coffin', 'Wood Dragon', 'Chibaku Tensei', 'Insect Swarm', 'Mystical Palm', 'Hundred Healings', 'Sexy Jutsu', 'Body Flicker', 'Sage Rasengan', 'Tailed Beast Bomb'] },
-  { id: 'elem', q: 'Your Elemental Jutsu?', e: '🌊', pal: 'sea',
-    items: ['Fireball Jutsu', 'Phoenix Flower', 'Fire Annihilation', 'Dragon Flame', 'Fire Dragon', 'Water Dragon', 'Water Prison', 'Hiding in Mist', 'Shark Bomb', 'Water Wall', 'Wind Scythe', 'Vacuum Blast', 'Wind Bullet', 'Great Breakthrough', 'Earth Wall', 'Earth Spikes', 'Mud River', 'Earth Golem', 'Lightning Hound', 'Lightning Blade', 'False Darkness', 'Lightning Armor', 'Ice Mirrors', 'Wood Clone'] },
-  { id: 'taijutsu', q: 'Your Taijutsu Move?', e: '👊', pal: 'ember',
-    items: ['Leaf Hurricane', 'Dynamic Entry', 'Hidden Lotus', 'Primary Lotus', 'Morning Peacock', 'Daytime Tiger', 'Evening Elephant', 'Night Guy', 'Gentle Fist', '64 Palms', 'Rotation', 'Human Bullet Tank', 'Fang Over Fang', 'Drunken Fist', 'Strong Fist', 'Lion Combo', 'Leaf Gale', 'Heavenly Kick'] },
-  { id: 'forbid', q: 'Your Forbidden Jutsu?', e: '☠️', pal: 'night',
-    items: ['None', 'Edo Tensei', 'Reaper Death Seal', 'Gate of Death', 'None', 'Izanagi', 'Izanami', 'Earth Grudge Fear', 'Jashin Curse', 'None', 'Human Puppet', 'Life Reincarnation', 'Multi Shadow Clone', 'Living Corpse Rebirth', 'None', 'Infinite Tsukuyomi', 'Chibaku Tensei', 'Soul Swap'] },
-  { id: 'summon', q: 'Your Summon?', e: '🐸', pal: 'lime',
-    items: ['No summon', 'Toads', 'Snakes', 'Slugs', 'Ninja Dogs', 'Monkey King Enma', 'No summon', 'Hawks', 'Crows', 'Salamander', 'Giant Spiders', 'Tortoise', 'Weasels', 'Giant Clam', 'No summon', 'Chameleon', 'Eagles', 'Wolves', 'Ninja Cats', 'Centipede', 'Rhino', 'Giant Panda', 'Giant Bird', 'Sharks', 'Bees', 'Baku', 'King of Hell', 'Dragon'] },
-  { id: 'sage', q: 'Your Sage Mode?', e: '🧘', pal: 'mint',
-    items: ['No Sage Mode', 'Toad Sage Mode', 'Snake Sage Mode', 'Slug Sage Mode', 'No Sage Mode', 'Perfect Sage Mode', 'Imperfect Sage Mode', 'Sage Transformation', 'No Sage Mode', 'Six Paths Sage Mode', 'Curse Mark Lv 1', 'Curse Mark Lv 2', 'No Sage Mode', 'Unique Sage Mode'] },
-  { id: 'beast', q: 'Your Tailed Beast?', e: '🦊', pal: 'ember',
-    items: ['No tailed beast', 'Shukaku (1)', 'Matatabi (2)', 'No tailed beast', 'Isobu (3)', 'Son Gokū (4)', 'No tailed beast', 'Kokuō (5)', 'Saiken (6)', 'No tailed beast', 'Chōmei (7)', 'Gyūki (8)', 'No tailed beast', 'Kurama (9)', 'Ten-Tails', 'Half Kurama'] },
-  { id: 'bond', q: 'Your Beast Bond?', e: '🤝', pal: 'orange', when: (v) => v('beast') && v('beast') !== 'No tailed beast',
-    items: ['Best friends', 'Full control', 'Partial control', 'Hates you', 'Rampages', 'Chakra cloak only', 'Version 2', 'Tailed Beast Mode', 'Perfect Jinchūriki', 'Sealed & silent'] },
-  { id: 'trait', q: 'Your Special Trait?', e: '🌟', pal: 'gold',
-    items: ['Genius', 'Natural prodigy', 'Huge chakra', 'Perfect chakra control', 'Fast regeneration', 'Enhanced senses', 'High pain tolerance', 'Photographic memory', 'Tactical talent', 'Strong life force', 'Iron body', 'Super speed', 'Sage potential', 'Curse Mark ready', 'Adaptable', 'Unique bloodline', 'No special trait', 'Unbreakable will', 'Lucky', 'Sensor type', 'Hard worker'] },
-  { id: 'weak', q: 'Your Weakness?', e: '💔', pal: 'rose',
-    items: ['Low chakra', 'Bad chakra control', 'No genjutsu talent', 'Hot-headed', 'Overconfident', 'Afraid of blood', 'Bad eyesight', 'Slow', 'Weak body', 'Can’t mold chakra', 'Lazy', 'Eye strain', 'Short lifespan', 'Tires fast', 'Sickness', 'Bad at teamwork', 'Too trusting', 'Haunted by the past', 'Gets lost', 'Can’t swim'] },
+  { id: 'sd', q: 'Strength/Durability', e: '💪', pal: 'multi', stat: 'str', level: true,
+    items: [['Coughing baby', 0.5], ['Below average', 3], ['Average', 4], ['Above average', 4], ['Strong', 3], ['Heavy weight champion', 2], ['Tank', 2], ['Mountain level', 1.2], ['City level', 0.8], ['Continent level', 0.5], ['Moon level', 0.3], ['Planet level', 0.15]] },
+  { id: 'spd', q: 'Speed', e: '💨', pal: 'cyan', stat: 'spd', level: true,
+    items: [['Snail', 0.5], ['Slow', 3], ['Below average', 3], ['Average', 4], ['Above average', 4], ['Fast', 3], ['Very fast', 2], ['Sound speed', 1.2], ['Lightning fast', 0.7], ['Yellow Flash level', 0.3], ['Speed of light', 0.15]] },
 ];
-WHEELS.forEach((w) => { w.c = PAL[w.pal][1]; w.pal = PAL[w.pal]; });
 const IDX = Object.fromEntries(WHEELS.map((w, i) => [w.id, i]));
 
+// Points each result gives. '*' is the default for anything on that wheel except "No…/None".
+// Text after | is a special ability shown on the card.
+const BON = {
+  clan: { 'Uchiha': 'gen+2 jut+1', 'Senju': 'chk+2 str+1', 'Uzumaki': 'chk+3', 'Hyūga': 'tai+2', 'Nara': 'iq+3', 'Akimichi': 'str+3', 'Yamanaka': 'gen+1 iq+1', 'Aburame': 'jut+1 iq+1', 'Inuzuka': 'spd+1 tai+1', 'Sarutobi': 'jut+2', 'Shimura': 'iq+1', 'Hatake': 'jut+2', 'Kaguya': 'str+2 tai+1', 'Hōzuki': 'jut+1 str+1', 'Yuki': 'jut+2', 'Chinoike': 'gen+2', 'Fūma': 'wep+1', 'Iburi': 'jut+1', 'Kurama': 'gen+3', 'Ōtsutsuki': 'chk+3 jut+2', 'Hagoromo': 'chk+3 jut+1', 'Hamura': 'chk+2 tai+1', 'Lee': 'tai+3 jut-1', 'Namikaze': 'spd+3', 'Kamizuru': 'jut+1', 'Hoshigaki': 'chk+2', 'Kazahana': 'jut+1', 'Tsuchigumo': 'jut+1', 'Jūgo’s Clan': 'str+2', 'Haruno': 'str+2', 'Momochi': 'wep+2', 'Kurosuki': 'jut+1', 'Yakushi': 'iq+2', 'Morino': 'iq+1', 'Gekkō': 'wep+1', 'Shiranui': 'wep+1' },
+  village: { 'Konoha (Leaf)': 'jut+1', 'Suna (Sand)': 'jut+1', 'Kiri (Mist)': 'wep+1', 'Kumo (Cloud)': 'str+1', 'Iwa (Stone)': 'str+1', 'Akatsuki': 'jut+2', 'Kara': 'jut+2', 'Root (Ne)': 'wep+1', 'Samurai (Iron)': 'wep+2', 'Moon (Ōtsutsuki)': 'chk+2' },
+  rank: { 'Academy Student': 'jut-1', 'Chūnin': 'iq+1', 'Special Jōnin': 'jut+1', 'Jōnin': 'jut+1 iq+1', 'Elite Jōnin': 'jut+2 iq+1', 'ANBU': 'spd+1 wep+1', 'ANBU Captain': 'spd+1 wep+2', 'Root Agent': 'wep+1', 'Hunter-nin': 'wep+1', 'Medical Ninja': 'chk+1', 'Sensor Unit': 'iq+1', 'Guardian Ninja': 'wep+1', 'Samurai': 'wep+2', 'Missing-nin': 'jut+1', 'Akatsuki': 'jut+2', 'Seven Swordsmen': 'wep+3', 'Kara Inner': 'jut+2', 'Kage Candidate': 'jut+1 chk+1', 'Hokage': 'jut+2 chk+2', 'Kazekage': 'jut+2 chk+2', 'Mizukage': 'jut+2 chk+2', 'Raikage': 'spd+2 str+2', 'Tsuchikage': 'jut+2 chk+2', 'Sannin': 'jut+3', 'Legendary Shinobi': 'jut+3 chk+2' },
+  sensei: { '*': 'jut+1', 'Kakashi': 'jut+2 iq+1', 'Jiraiya': 'jut+2 chk+1', 'Tsunade': 'str+3', 'Orochimaru': 'chk+3 jut+3 iq+2 str+2 tai+1', 'Might Guy': 'tai+3 spd+2', 'Kurenai': 'gen+2', 'Minato': 'spd+3', 'Itachi': 'gen+3', 'Hiruzen': 'jut+3', 'Killer B': 'tai+2 chk+1', 'Madara': 'jut+3 gen+1', 'Hashirama': 'chk+3 jut+1', 'Tobirama': 'spd+2 jut+2', 'Hagoromo': 'chk+4 jut+2', 'Naruto': 'chk+3', 'Sasuke': 'jut+2 gen+1', 'Rock Lee': 'tai+2', 'Shikamaru': 'iq+3', 'Sakura': 'str+2', 'Neji': 'tai+2', 'Gaara': 'str+2', 'Kisame': 'chk+2 wep+1', 'Zabuza': 'wep+3', 'Might Dai': 'tai+2', 'Kabuto': 'jut+2 iq+1', 'Nagato': 'jut+3', 'Obito': 'jut+2', 'Shisui': 'gen+3' },
+  nature: { '*': 'jut+1' },
+  kg: { '*': 'jut+2' },
+  eyes: { 'Sharingan': 'gen+1 iq+1', 'Byakugan': 'tai+1 |All-round vision', 'Ketsuryūgan': 'gen+2', 'Mutant eye': 'gen+1', 'Rinnegan': 'jut+4 chk+2', 'Tenseigan': 'jut+3 chk+2', 'Jōgan': 'iq+2', 'Senrigan': 'iq+2', 'Kokugan': 'gen+2', 'Isshiki’s Dōjutsu': 'jut+3', 'Sharingan + Byakugan': 'gen+2 tai+1', 'Byakugan + Tenseigan': 'tai+1 jut+3', 'Sharingan + Rinnegan': 'gen+2 jut+4' },
+  shar: { '1 Tomoe': 'gen+1', '2 Tomoe': 'gen+1 spd+1', '3 Tomoe': 'gen+2 spd+1 |Copy Ability', 'Mangekyō Sharingan': 'gen+3 spd+1 jut+1 |Copy Ability', 'EMS': 'gen+4 jut+2 |Copy Ability', 'Rinne Sharingan': 'gen+5 jut+4 chk+3' },
+  msp: { '*': 'gen+1 jut+1' },
+  susanoo: { '*': 'str+2' },
+  byak: { '*': 'tai+1' },
+  rinne: { '*': 'jut+2' },
+  summon: { '*': 'jut+1', 'Toads': 'chk+1 jut+1', 'Snakes': 'jut+2', 'Slugs': 'chk+2', 'Monkey King Enma': 'str+2', 'King of Hell': 'jut+2', 'Dragon': 'jut+3' },
+  indra: { 'Indra': 'jut+2 gen+1', 'Ashura': 'chk+2 str+2', 'Both': 'jut+3 chk+3' },
+  beast: { '*': 'chk+4 str+1', 'Nine tails': 'chk+6 str+2', 'Ten tails': 'chk+8 str+3' },
+  bond: { 'Best friends': 'chk+2', 'Full control': 'chk+2', 'Version 2': 'str+1', 'Tailed Beast Mode': 'str+2', 'Perfect Jinchūriki': 'chk+3', 'Rampages': 'iq-1', 'Hates you': 'chk-1' },
+  sage: { '*': 'str+2 chk+2 spd+1', 'Six Paths Sage Mode': 'str+4 chk+4 spd+3', 'Curse Mark Lv 1': 'str+1 chk+1', 'Curse Mark Lv 2': 'str+2 chk+1' },
+  style: { 'Offensive': 'str+1', 'Defensive': 'str+1', 'Assassin': 'spd+2', 'Tactical fighter': 'iq+2', 'Support ninja': 'iq+1', 'Medical ninja': 'chk+1', 'Sensor ninja': 'iq+1', 'All-rounder': 'tai+1 jut+1', 'Genjutsu specialist': 'gen+2', 'Ninjutsu specialist': 'jut+2', 'Taijutsu specialist': 'tai+2', 'Weapon specialist': 'wep+2', 'Sealing specialist': 'jut+2', 'Puppet master': 'wep+2', 'Barrier ninja': 'jut+1', 'Tracker': 'spd+1', 'Berserker': 'str+2 iq-1' },
+  weapon: { '*': 'wep+1' },
+  legend: { '*': 'wep+3' },
+  jutsu: { '*': 'jut+1', 'Rasengan': 'jut+2', 'Chidori': 'jut+2', 'Amaterasu': 'gen+1 jut+2', 'Flying Thunder God': 'spd+3 jut+1', 'Eight Gates': 'tai+3 spd+2', 'Rasenshuriken': 'jut+3', 'Kamui': 'jut+3', 'Almighty Push': 'jut+3', 'Susanoo': 'str+3', 'Tsukuyomi': 'gen+3', 'Edo Tensei': 'jut+3', 'Truth-Seeking Balls': 'jut+3 chk+2', 'Tailed Beast Bomb': 'chk+2 jut+1', 'Sage Rasengan': 'jut+2 str+1' },
+  elem: { '*': 'jut+1' },
+  taijutsu: { '*': 'tai+1', 'Hidden Lotus': 'tai+2', 'Morning Peacock': 'tai+2', 'Daytime Tiger': 'tai+3', 'Evening Elephant': 'tai+3', 'Night Guy': 'tai+4 spd+2' },
+  forbid: { '*': 'jut+2' },
+  trait: { 'Genius': 'iq+3', 'Natural prodigy': 'jut+2', 'Huge chakra': 'chk+3', 'Perfect chakra control': 'jut+2', 'Fast regeneration': 'str+2', 'Enhanced senses': 'spd+1', 'High pain tolerance': 'str+1', 'Photographic memory': 'iq+2', 'Tactical talent': 'iq+2', 'Strong life force': 'chk+2', 'Iron body': 'str+3', 'Super speed': 'spd+3', 'Sage potential': 'chk+1', 'Curse Mark ready': 'str+1', 'Adaptable': 'iq+1', 'Unique bloodline': 'jut+2', 'Unbreakable will': 'chk+1 str+1', 'Sensor type': 'iq+1', 'Hard worker': 'tai+2' },
+  weak: { 'Low chakra': 'chk-2', 'Bad chakra control': 'jut-2', 'No genjutsu talent': 'gen-2', 'Hot-headed': 'iq-1', 'Overconfident': 'iq-1', 'Afraid of blood': 'str-1', 'Bad eyesight': 'spd-1', 'Slow': 'spd-2', 'Weak body': 'str-2', 'Can’t mold chakra': 'jut-3 gen-2 tai+3', 'Lazy': 'tai-1', 'Eye strain': 'gen-1', 'Short lifespan': 'str-1', 'Tires fast': 'chk-1', 'Sickness': 'str-2', 'Bad at teamwork': 'iq-1', 'Too trusting': 'iq-1', 'Haunted by the past': 'gen-1', 'Gets lost': 'iq-1' },
+};
+const NONE = /^(None|No\b)/;
+const SAY = {
+  great: ['Holy 😭', 'The goat helps out', 'Peak start', 'Bro is HIM', 'Thats pretty nice bro', 'Okay I trust you'],
+  good: ['We take those', 'Okay I see you', 'Solid bro', 'Not bad bro', 'Could be worse'],
+  bad: ['Bro is cooked 💀', 'Pray for better luck', 'Thats rough bro', 'Unlucky 😭', 'You sure you will win bro 😭'],
+};
+const NICK = {
+  str: ['The Unbreakable Wall', 'The Mountain Breaker', 'The Iron Tank'],
+  spd: ['The Swift Horizon', 'The Second Yellow Flash', 'The Lightning Step'],
+  chk: ['The Endless Well', 'The Chakra Monster', 'The Living Bijū'],
+  jut: ['The Thousand Jutsu', 'The Professor', 'The Jutsu Machine'],
+  tai: ['The Beast of the Leaf', 'The Iron Fist', 'The Gladiator'],
+  gen: ['The Illusion King', 'The Dream Weaver', 'The Crow Eye'],
+  iq: ['The Shadow Mind', 'The Strategist', 'The Big Brain'],
+  wep: ['The Blade Master', 'The Thousand Blades', 'The Weapon Saint'],
+};
+const WITH = { str: 'with that strength', spd: 'with that speed', chk: 'with that chakra', jut: 'with those jutsu', tai: 'with that taijutsu', gen: 'with that genjutsu', iq: 'with that brain', wep: 'with those weapons' };
+
 const TAU = Math.PI * 2;
+const SPIN_MS = 4200;
 const $ = (id) => document.getElementById(id);
 const app = $('app'), box = $('box'), cv = $('wheel'), g = cv.getContext('2d');
 const reduced = () => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch { return false; } };
+const pick = (a) => a[Math.floor(Math.random() * a.length)];
+const mod = (x) => ((x % TAU) + TAU) % TAU;
+const norm = (x) => (Array.isArray(x) ? x : [x, 1]);
+const keyOf = (w) => w.k || w.q.replace(/^Your /, '').replace('?', '');
 
-const state = { i: 0, results: [], done: false };
-let rot = Math.random() * TAU, anim = null, muted = false, timer = 0, flash = null, size = 300, lastIdx = -1, kick = 0;
+const state = { i: 0, results: [], done: false, nick: '' };
+let cur = null, rot = Math.random() * TAU, anim = null, muted = false, timer = 0, flash = null, size = 300, lastIdx = -1, kick = 0, busy = false, drag = null;
+let colors = [], labels = [];
 const val = (id) => state.results[IDX[id]] ?? '';
 const active = (w) => !w.when || !!w.when(val);
-const mod = (x) => ((x % TAU) + TAU) % TAU;
-let colors = [], labels = [];
+const picks = (w) => String(state.results[IDX[w.id]] ?? '').split(' + ').filter(Boolean);
+const need = (w) => (w.repeat ? Math.max(1, w.repeat(val)) : 1);
+const landed = () => { const w = WHEELS[state.i]; return w.repeat ? picks(w).length >= need(w) : state.results[state.i] != null; };
+
+// ── Points ──────────────────────────────────────────────────
+function parseBonus(s) {
+  const [nums, extra] = s.split('|');
+  const pts = {};
+  for (const t of nums.trim().split(/\s+/).filter(Boolean)) { const m = t.match(/^(\w+)([+-]\d+)$/); if (m) pts[m[1]] = (pts[m[1]] || 0) + Number(m[2]); }
+  return { pts, extra: extra ? [extra.trim()] : [] };
+}
+function bonusOf(w, name) {
+  if (w.level) {
+    const list = w.items.map(norm), i = list.findIndex((x) => x[0] === name);
+    if (i < 0) return null;
+    return { pts: { [w.stat]: Math.round((i * (w.max ?? 10)) / (list.length - 1)) }, extra: [], lvl: i / (list.length - 1) };
+  }
+  const t = BON[w.bon || w.id]; if (!t) return null;
+  let s = t[name];
+  if (s == null && !NONE.test(name)) s = t['*'];
+  return s ? parseBonus(s) : null;
+}
+function totals() {
+  const t = Object.fromEntries(Object.keys(STATS).map((k) => [k, 0]));
+  WHEELS.forEach((w, i) => {
+    const r = state.results[i];
+    if (r == null || !active(w)) return;
+    (w.repeat ? picks(w) : [r]).forEach((n) => { const b = bonusOf(w, n); if (b) for (const k in b.pts) t[k] += b.pts[k]; });
+  });
+  return t;
+}
+const signed = (n) => (n >= 0 ? '+' + n : String(n));
 
 // ── Sound (generated, no files) ─────────────────────────────
 let ac = null, lastTick = 0;
@@ -229,16 +345,17 @@ function tone(f, d, type, vol, delay = 0) {
 }
 function tick(dir) { kick = 0.11 * (dir || 1); const n = performance.now(); if (n - lastTick < 35) return; lastTick = n; tone(1700, 0.03, 'square', 0.05); }
 function ding() { [784, 988, 1319].forEach((f, k) => tone(f, 0.5, 'triangle', 0.12, k * 0.07)); }
+function whoosh(up) { (up ? [523, 659, 784] : [392, 330, 262]).forEach((f, k) => tone(f, 0.25, 'sine', 0.1, k * 0.06)); }
 document.addEventListener('pointerdown', () => { if (!muted) audio(); });
 
 // ── Colours ─────────────────────────────────────────────────
 const hex = (h) => [1, 3, 5].map((k) => parseInt(h.slice(k, k + 2), 16));
-function mix(a, b, t) { return a.map((x, k) => Math.round(x + (b[k] - x) * t)); }
-function paletteFor(w) {
-  const stops = w.pal.map(hex), n = w.items.length;
-  return w.items.map((_, i) => {
-    const p = (i / n) * stops.length;
-    const k = Math.floor(p), t = p - k;
+const mix = (a, b, t) => a.map((x, k) => Math.round(x + (b[k] - x) * t));
+function paletteFor(w, items) {
+  if (w.colors) return items.map(([n], i) => { const c = hex(w.colors[n] || '#444444'); return i % 2 ? c.map((x) => Math.round(x * 0.94)) : c; });
+  const stops = PAL[w.pal || 'blue'].map(hex), n = items.length;
+  return items.map((_, i) => {
+    const p = (i / n) * stops.length, k = Math.floor(p), t = p - k;
     let c = mix(stops[k % stops.length], stops[(k + 1) % stops.length], t);
     if (i % 2) c = c.map((x) => Math.round(x * 0.9));
     return c;
@@ -246,134 +363,153 @@ function paletteFor(w) {
 }
 const lum = (c) => (0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2]) / 255;
 
-// ── Drawing ─────────────────────────────────────────────────
-const FONT = '-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif';
-function layoutLabels() {
-  const w = WHEELS[state.i], n = w.items.length, a = TAU / n, R = size / 2 - 4;
-  const maxW = R * 0.68;
-  const base = Math.min(R * 0.1, a * R * 0.56);
-  labels = w.items.map((txt) => {
-    let fs = base;
-    g.font = `800 ${fs}px ${FONT}`;
-    let wdt = g.measureText(txt).width;
-    if (wdt > maxW) { fs = Math.max(base * 0.6, (fs * maxW) / wdt); g.font = `800 ${fs}px ${FONT}`; wdt = g.measureText(txt).width; }
-    let t = txt;
-    while (wdt > maxW && t.length > 3) { t = t.slice(0, -1); wdt = g.measureText(t + '…').width; }
-    return { t: t === txt ? txt : t + '…', fs };
-  });
+// ── The wheel: slices sized by weight ───────────────────────
+function buildCur(w) {
+  let items = (typeof w.items === 'function' ? w.items(val) : w.items).map(norm);
+  if (w.repeat) { const got = picks(w); items = items.filter(([n]) => !got.includes(n)); }
+  const total = items.reduce((s, x) => s + x[1], 0);
+  let acc = 0;
+  const starts = [], spans = [];
+  for (const [, wt] of items) { starts.push(acc); spans.push((wt / total) * TAU); acc += (wt / total) * TAU; }
+  return { items, starts, spans };
 }
 function indexAt(r) {
-  const n = WHEELS[state.i].items.length, a = TAU / n;
-  const ang = (((1.5 * Math.PI - r) % TAU) + TAU) % TAU;
-  return Math.floor(ang / a) % n;
+  const ang = mod(1.5 * Math.PI - r);
+  let k = 0;
+  for (let i = 0; i < cur.starts.length; i++) if (cur.starts[i] <= ang) k = i;
+  return k;
+}
+const FONT = '-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif';
+function layoutLabels() {
+  const R = size / 2 - 4, maxW = R * 0.66, base = R * 0.085;
+  labels = cur.items.map(([txt], i) => {
+    let fs = Math.min(base, cur.spans[i] * R * 0.56);
+    if (fs < 4) return null;
+    g.font = `700 ${fs}px ${FONT}`;
+    const width = (lines) => Math.max(...lines.map((l) => g.measureText(l).width));
+    let lines = [txt];
+    // a long name on a big slice goes on two lines, like the wheel videos
+    if (width(lines) > maxW && txt.includes(' ') && cur.spans[i] * R * 0.45 > 2.4 * fs) {
+      const sp = [...txt.matchAll(/ /g)].map((m) => m.index);
+      const cut = sp.reduce((b, x) => (Math.abs(x - txt.length / 2) < Math.abs(b - txt.length / 2) ? x : b));
+      lines = [txt.slice(0, cut), txt.slice(cut + 1)];
+    }
+    let wdt = width(lines);
+    if (wdt > maxW) { fs = Math.max(fs * 0.6, (fs * maxW) / wdt); g.font = `700 ${fs}px ${FONT}`; wdt = width(lines); }
+    if (wdt > maxW) {
+      let t = lines.join(' ');
+      while (g.measureText(t + '…').width > maxW && t.length > 3) t = t.slice(0, -1);
+      lines = [t + '…'];
+    }
+    return { lines, fs };
+  });
 }
 function draw() {
-  const w = WHEELS[state.i]; if (!w) return;
-  const S = size, cx = S / 2, cy = S / 2, R = S / 2 - 4, Rs = R * 0.965, n = w.items.length, a = TAU / n;
+  if (!cur) return;
+  const S = size, cx = S / 2, cy = S / 2, R = S / 2 - 4, Rs = R * 0.955, n = cur.items.length;
   g.clearRect(0, 0, S, S);
-  // rim
-  g.beginPath(); g.arc(cx, cy, R, 0, TAU); g.fillStyle = '#141416'; g.fill();
-  // slices
+  g.beginPath(); g.arc(cx, cy, R, 0, TAU); g.fillStyle = '#2a2a2c'; g.fill();
   for (let i = 0; i < n; i++) {
-    const a0 = rot + i * a;
-    g.beginPath(); g.moveTo(cx, cy); g.arc(cx, cy, Rs, a0, a0 + a); g.closePath();
+    const a0 = rot + cur.starts[i], a1 = a0 + cur.spans[i];
+    g.beginPath(); g.moveTo(cx, cy); g.arc(cx, cy, Rs, a0, a1); g.closePath();
     g.fillStyle = `rgb(${colors[i].join(',')})`; g.fill();
     if (flash && flash.idx === i) {
-      const k = Math.max(0, 1 - (performance.now() - flash.t0) / 1100);
-      g.fillStyle = `rgba(255,255,255,${0.75 * k * (0.6 + 0.4 * Math.cos((performance.now() - flash.t0) / 90))})`; g.fill();
+      const t = performance.now() - flash.t0, k = Math.max(0, 1 - t / 1100);
+      g.fillStyle = `rgba(255,255,255,${0.7 * k * (0.6 + 0.4 * Math.cos(t / 90))})`; g.fill();
     }
   }
-  // labels: read from the rim toward the centre
   for (let i = 0; i < n; i++) {
-    const mid = rot + (i + 0.5) * a, L = labels[i];
+    const L = labels[i]; if (!L) continue;
+    const mid = rot + cur.starts[i] + cur.spans[i] / 2;
     g.save(); g.translate(cx, cy); g.rotate(mid + Math.PI);
-    g.font = `800 ${L.fs}px ${FONT}`; g.textAlign = 'left'; g.textBaseline = 'middle';
-    const dark = lum(colors[i]) > 0.62;
+    g.font = `700 ${L.fs}px ${FONT}`; g.textAlign = 'left'; g.textBaseline = 'middle';
+    const dark = lum(colors[i]) > 0.68;
     g.fillStyle = dark ? '#16161a' : '#ffffff';
-    g.shadowColor = dark ? 'transparent' : 'rgba(0,0,0,.35)'; g.shadowBlur = dark ? 0 : 3;
-    g.fillText(L.t, -Rs * 0.93, 0);
+    g.shadowColor = dark ? 'transparent' : 'rgba(0,0,0,.4)'; g.shadowBlur = dark ? 0 : 2;
+    L.lines.forEach((ln, j) => g.fillText(ln, -Rs * 0.93, (j - (L.lines.length - 1) / 2) * L.fs * 1.12));
     g.restore();
   }
-  // soft inner shade
-  const sh = g.createRadialGradient(cx, cy, Rs * 0.55, cx, cy, Rs);
-  sh.addColorStop(0, 'rgba(0,0,0,0)'); sh.addColorStop(1, 'rgba(0,0,0,.18)');
-  g.beginPath(); g.arc(cx, cy, Rs, 0, TAU); g.fillStyle = sh; g.fill();
-  // hub with a pointed tip at the top (the pointer)
-  const hr = R * 0.19;
-  g.save(); g.translate(cx, cy); g.rotate(kick); g.shadowColor = 'rgba(0,0,0,.55)'; g.shadowBlur = R * 0.05;
-  g.beginPath(); g.arc(0, 0, hr, -Math.PI / 2 + 0.62, Math.PI * 1.5 - 0.62); g.lineTo(0, -hr * 1.62); g.closePath();
-  g.fillStyle = '#1c1c1e'; g.fill(); g.restore();
+  // hub with a small pointer on top
+  const hr = R * 0.17;
+  g.save(); g.translate(cx, cy); g.rotate(kick); g.shadowColor = 'rgba(0,0,0,.55)'; g.shadowBlur = R * 0.04;
+  g.beginPath(); g.arc(0, 0, hr, -Math.PI / 2 + 0.5, Math.PI * 1.5 - 0.5); g.lineTo(0, -hr * 1.45); g.closePath();
+  g.fillStyle = '#2a2a2c'; g.fill(); g.restore();
+  g.beginPath(); g.arc(cx, cy, hr * 0.62, 0, TAU); g.lineWidth = hr * 0.13; g.strokeStyle = '#48484a'; g.stroke();
   kick *= 0.8; if (Math.abs(kick) < 0.002) kick = 0;
-  g.beginPath(); g.arc(cx, cy, hr * 0.56, 0, TAU); g.lineWidth = hr * 0.15; g.strokeStyle = '#3a3a3c'; g.stroke();
 }
 function resize() {
-  const avail = Math.min(box.clientWidth, box.clientHeight - 16);
-  size = Math.max(200, Math.min(660, Math.floor(avail)));
+  const avail = Math.min(box.clientWidth, box.clientHeight - 8);
+  size = Math.max(200, Math.min(680, Math.floor(avail)));
   const dpr = Math.min(2, window.devicePixelRatio || 1);
   cv.width = size * dpr; cv.height = size * dpr; cv.style.width = cv.style.height = size + 'px';
   g.setTransform(dpr, 0, 0, dpr, 0, 0);
-  layoutLabels(); draw(); fitHead();
+  if (cur) { layoutLabels(); draw(); }
+  fitText($('pill'), $('labelbox').clientWidth - 40); fitText($('label'), $('labelbox').clientWidth - 6);
 }
-const ro = new ResizeObserver(resize); ro.observe(box);
+new ResizeObserver(resize).observe(box);
 
-// Keep the question and the big name on one line: shrink the text, never the wheel
+// Keep the question and the result on one line: shrink the text, never the wheel
 const mctx = document.createElement('canvas').getContext('2d');
 function fitText(el, availW) {
+  if (availW <= 0) return;
   el.style.fontSize = '';
   const cs = getComputedStyle(el), base = parseFloat(cs.fontSize);
   mctx.font = `${cs.fontWeight} ${base}px ${FONT}`;
   const w = mctx.measureText(el.textContent).width;
-  if (w > availW) el.style.fontSize = Math.max(14, (base * availW) / w) + 'px';
-}
-function fitHead() {
-  const W0 = $('labelbox').clientWidth;
-  fitText($('pill'), W0 - 56);
-  fitText($('label'), W0 - 6);
+  if (w > availW) el.style.fontSize = Math.max(13, (base * availW) / w) + 'px';
 }
 
 // ── Flow: the player spins each wheel ───────────────────────
 function showLabel(text, pop) {
   const el = $('label'); el.textContent = text; fitText(el, $('labelbox').clientWidth - 6);
-  if (pop) { el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); }
+  if (pop && !reduced()) { el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); }
 }
-const landed = () => state.results[state.i] != null;
-const canSpin = () => !anim && !drag && !state.done && !landed();
+function paintPts() {
+  const w = WHEELS[state.i], el = $('pts');
+  el.className = 'pts';
+  if (w.stat) { el.textContent = signed(totals()[w.stat]); return; }
+  if (w.repeat && picks(w).length) { el.classList.add('small'); el.textContent = picks(w).join(' + '); return; }
+  el.textContent = '';
+}
+const canSpin = () => !anim && !drag && !busy && !state.done && !landed();
 function paintSpin() { $('spin').disabled = !canSpin(); }
+function display(w) { return w.repeat ? picks(w).join(' + ') : state.results[IDX[w.id]]; }
 function setWheel(i, swap) {
-  state.i = i;
+  state.i = i; busy = false; hideCard();
   const w = WHEELS[i];
-  $('emoji').textContent = w.e; $('pill').textContent = w.q; $('pill').style.color = w.c;
-  fitText($('pill'), $('labelbox').clientWidth - 56);
+  cur = buildCur(w);
+  $('emoji').textContent = w.e;
+  const got = w.repeat ? picks(w).length : 0, n = need(w);
+  $('pill').textContent = w.repeat && n > 1 ? `${w.q} (${Math.min(got + 1, n)}/${n})` : w.q;
+  fitText($('pill'), $('labelbox').clientWidth - 40);
   const on = WHEELS.filter(active), pos = WHEELS.slice(0, i + 1).filter(active).length;
   $('prog').innerHTML = (w.when ? '<b>✦ Bonus wheel ✦</b> &nbsp;' : '') + `Wheel ${pos} of ${on.length}`;
-  colors = paletteFor(w); flash = null; lastIdx = -1;
+  colors = paletteFor(w, cur.items); flash = null; lastIdx = -1;
   rot = Math.random() * TAU;
   layoutLabels(); draw();
-  showLabel(landed() ? state.results[i] : w.items[indexAt(rot)], false);
+  showLabel(landed() ? display(w) : '???', false);
+  paintPts();
   if (swap && !reduced()) { box.classList.remove('swap'); void box.offsetWidth; box.classList.add('swap'); }
-  paintSpin();
+  paintSpin(); renderLists();
 }
-// Steady slow-down with no long crawl at the end: it stops while it still feels exciting
 const ease = (p) => 1 - Math.pow(1 - p, 2.2);
 // power 0..1 sets how hard it was thrown; dir 1 = clockwise, -1 = anticlockwise
 function spin(power = 0.6, dir = 1) {
   if (!canSpin()) return;
-  clearTimeout(timer);
-  audio();
-  const w = WHEELS[state.i], n = w.items.length, a = TAU / n;
-  const k = Math.floor(Math.random() * n);
-  const target = 1.5 * Math.PI - (k + 0.5 + (Math.random() * 2 - 1) * 0.36) * a;
-  // The spin is the whole point and the player starts it, so it runs full length even
-  // with Reduce Motion on; only the small pop and swap effects follow that setting.
+  clearTimeout(timer); audio();
+  const r = Math.random() * cur.items.reduce((s, x) => s + x[1], 0);
+  let k = 0, acc = 0;
+  for (let i = 0; i < cur.items.length; i++) { acc += cur.items[i][1]; if (r < acc) { k = i; break; } }
+  const target = 1.5 * Math.PI - (cur.starts[k] + cur.spans[k] * (0.5 + (Math.random() * 2 - 1) * 0.36));
   const turns = Math.round(2 + power + Math.random() * 0.6);
   const delta = dir > 0 ? mod(target - rot) + turns * TAU : -(mod(rot - target) + turns * TAU);
-  anim = { from: rot, to: rot + delta, t0: performance.now(), dur: 3300, k, dir: dir > 0 ? 1 : -1 };
-  paintSpin();
-  requestAnimationFrame(loop);
+  anim = { from: rot, to: rot + delta, t0: performance.now(), dur: SPIN_MS, dir: dir > 0 ? 1 : -1 };
+  showLabel('???', false);
+  paintSpin(); requestAnimationFrame(loop);
 }
 function follow() {
   const idx = indexAt(rot);
-  if (idx !== lastIdx) { lastIdx = idx; showLabel(WHEELS[state.i].items[idx], false); tick(anim ? anim.dir : drag ? drag.dir : 1); }
+  if (idx !== lastIdx) { lastIdx = idx; tick(anim ? anim.dir : drag ? drag.dir : 1); }
 }
 function loop(t) {
   if (!anim) return;
@@ -383,17 +519,68 @@ function loop(t) {
   if (p < 1) requestAnimationFrame(loop); else land();
 }
 function land() {
-  const k = anim.k; anim = null;
-  const w = WHEELS[state.i];
-  state.results[state.i] = w.items[k];
-  showLabel(w.items[k], true); ding();
-  $('sr').textContent = `${w.q} ${w.items[k]}`;
+  anim = null; busy = true;
+  const w = WHEELS[state.i], k = indexAt(rot), name = cur.items[k][0];
   flash = { idx: k, t0: performance.now() };
   const fl = () => { draw(); if (flash && performance.now() - flash.t0 < 1150) requestAnimationFrame(fl); };
   requestAnimationFrame(fl);
-  renderLists(); paintSpin();
-  timer = setTimeout(next, 2200);
+  ding(); paintSpin();
+  if (w.roll) return rollAge(w, name);
+  if (w.repeat) state.results[state.i] = [...picks(w), name].join(' + ');
+  else state.results[state.i] = name;
+  showLabel(name, true);
+  done(w, name);
 }
+// Age: land on a range, then roll the exact age inside it
+function rollAge(w, range) {
+  const [lo, hi] = range === '100+' ? [100, 130] : range.split('-').map(Number);
+  const lo2 = Math.max(lo, 6), final = lo2 + Math.floor(Math.random() * (hi - lo2 + 1));
+  showLabel(range, true);
+  const t0 = performance.now() + 600;
+  const step = () => {
+    if (performance.now() < t0 + 900) {
+      if (performance.now() > t0) { showLabel(String(lo2 + Math.floor(Math.random() * (hi - lo2 + 1))), false); tick(1); }
+      timer = setTimeout(step, 70);
+      return;
+    }
+    state.results[state.i] = String(final);
+    showLabel(String(final), true); ding();
+    done(w, String(final));
+  };
+  timer = setTimeout(step, 70);
+}
+function done(w, name) {
+  $('sr').textContent = `${w.q} ${name}`;
+  renderLists(); paintPts(); paintSpin();
+  const b = w.roll ? null : bonusOf(w, name);
+  const more = w.repeat && picks(w).length < need(w);
+  const go = () => (more ? setWheel(state.i, true) : next());
+  const has = b && (Object.values(b.pts).some((x) => x) || b.extra.length);
+  if (!has) { timer = setTimeout(go, 1500); return; }
+  timer = setTimeout(() => {
+    showCard(b);
+    timer = setTimeout(go, 2200);
+  }, 700);
+}
+// The points card that pops up between spins, like the reaction clips in the videos
+function showCard(b) {
+  const el = $('bonus'), lines = [];
+  let sum = 0;
+  for (const [k, n] of Object.entries(b.pts)) {
+    if (!n) continue;
+    sum += n;
+    const d = document.createElement('div'); d.className = n > 0 ? 'up' : 'down'; d.textContent = `${signed(n)} ${STATS[k]}`; lines.push(d);
+  }
+  for (const x of b.extra) { const d = document.createElement('div'); d.className = 'up'; d.textContent = '+' + x; lines.push(d); sum += 2; }
+  const say = document.createElement('div'); say.className = 'say';
+  const tier = b.lvl != null ? (b.lvl >= 0.7 ? 'great' : b.lvl >= 0.35 ? 'good' : 'bad') : (sum >= 5 ? 'great' : sum > 0 ? 'good' : 'bad');
+  say.textContent = pick(SAY[tier]);
+  lines.push(say);
+  el.replaceChildren(...lines); el.classList.add('on');
+  whoosh(sum > 0);
+  paintPts();
+}
+function hideCard() { $('bonus').classList.remove('on'); }
 function next() {
   clearTimeout(timer);
   let j = state.i + 1;
@@ -402,7 +589,15 @@ function next() {
   setWheel(j, true);
 }
 function finish() {
-  state.done = true; app.classList.add('done'); renderLists();
+  hideCard(); busy = false;
+  if (!state.nick) {
+    const t = totals(), top = Math.max(...Object.values(t));
+    const k = pick(Object.keys(t).filter((x) => t[x] === top));
+    state.nick = `Bro is called “${pick(NICK[k])}” ${WITH[k]} 😭`;
+  }
+  state.done = true; app.classList.add('done');
+  $('nick').textContent = state.nick;
+  renderLists();
   $('again').focus({ preventScroll: true });
 }
 // Start over needs two taps while a character is half done, so one slip does not wipe it
@@ -416,19 +611,17 @@ function askRestart() {
 }
 function disarm() { clearTimeout(armed); armed = 0; $('restart').classList.remove('armed'); $('restart').setAttribute('aria-label', 'Start over'); }
 function restart() {
-  disarm();
-  clearTimeout(timer); anim = null; drag = null;
-  state.i = 0; state.results = []; state.done = false; app.classList.remove('done');
-  setWheel(0, true); renderLists();
+  disarm(); clearTimeout(timer); anim = null; drag = null;
+  state.i = 0; state.results = []; state.done = false; state.nick = ''; app.classList.remove('done');
+  setWheel(0, true);
 }
 
 // Flick the wheel with a finger or the mouse; a plain tap spins it too.
-let drag = null;
 const angleOf = (e) => { const r = cv.getBoundingClientRect(); return Math.atan2(e.clientY - r.top - r.height / 2, e.clientX - r.left - r.width / 2); };
 cv.addEventListener('pointerdown', (e) => {
   if (!canSpin()) return;
   audio();
-  drag = { a0: angleOf(e), rot0: rot, moved: 0, dir: 1, samples: [{ t: performance.now(), r: rot }] };
+  drag = { a0: angleOf(e), moved: 0, dir: 1, samples: [{ t: performance.now(), r: rot }] };
   cv.setPointerCapture(e.pointerId);
 });
 cv.addEventListener('pointermove', (e) => {
@@ -447,33 +640,50 @@ const release = () => {
   const v = b.t > a.t ? (b.r - a.r) / (b.t - a.t) : 0; // radians per ms
   const moved = drag.moved;
   drag = null;
-  if (moved < 0.06) return spin(0.4 + Math.random() * 0.4, 1); // tap
+  if (moved < 0.06) return spin(0.4 + Math.random() * 0.4, 1);                       // tap
   if (Math.abs(v) > 0.0025) return spin(Math.min(1, Math.abs(v) / 0.02), Math.sign(v)); // flick
-  paintSpin();                                       // slow drag: just leave it there
+  paintSpin();                                                                         // slow drag
 };
 cv.addEventListener('pointerup', release);
 cv.addEventListener('pointercancel', release);
 
 // ── Lists ───────────────────────────────────────────────────
-function rowsHTML() {
+function statsEl() {
+  const t = totals(), max = Math.max(10, ...Object.values(t));
+  const wrap = document.createElement('div'); wrap.className = 'stats';
+  for (const [k, name] of Object.entries(STATS)) {
+    const row = document.createElement('div'); row.className = 'st';
+    const a = document.createElement('span'); a.className = 'k'; a.textContent = name;
+    const bar = document.createElement('span'); bar.className = 'bar';
+    const fill = document.createElement('i'); fill.style.width = Math.max(0, (t[k] / max) * 100) + '%'; bar.append(fill);
+    const n = document.createElement('span'); n.className = 'n'; n.textContent = signed(t[k]);
+    row.append(a, bar, n); wrap.append(row);
+  }
+  return wrap;
+}
+function rowEls() {
   return WHEELS.filter(active).map((w) => {
-    const v = state.results[IDX[w.id]];
+    const raw = state.results[IDX[w.id]];
     const row = document.createElement('div');
-    row.className = 'row' + (v == null ? ' wait' : '');
+    row.className = 'row' + (raw == null ? ' wait' : '');
     const e = document.createElement('span'); e.className = 'e'; e.textContent = w.e;
-    const k = document.createElement('span'); k.className = 'k'; k.textContent = w.k || w.q.replace(/^Your /, '').replace('?', '');
-    const val = document.createElement('span'); val.className = 'v'; val.textContent = v ?? '?';
-    if (v != null) val.style.color = w.c;
-    row.append(e, k, val);
+    const k = document.createElement('span'); k.className = 'k'; k.textContent = keyOf(w);
+    const v = document.createElement('span'); v.className = 'v'; v.textContent = raw ?? '?';
+    const c = w.colors ? '#ffffff' : PAL[w.pal || 'blue'][1];
+    if (raw != null) v.style.color = lum(hex(c)) < 0.4 ? '#ffffff' : c;
+    row.append(e, k, v);
     return row;
   });
 }
 function renderLists() {
-  $('sidelist').replaceChildren(...rowsHTML());
-  $('endlist').replaceChildren(...rowsHTML());
+  $('sidelist').replaceChildren(statsEl(), ...rowEls());
+  $('endlist').replaceChildren(statsEl(), ...rowEls());
 }
 function resultText() {
-  return 'My Naruto character\n' + WHEELS.filter(active).map((w) => `${w.k || w.q.replace(/^Your /, '').replace('?', '')}: ${state.results[IDX[w.id]] ?? '?'}`).join('\n');
+  const t = totals();
+  return ['My Naruto character', state.nick, '',
+    ...Object.entries(STATS).map(([k, n]) => `${n}: ${signed(t[k])}`), '',
+    ...WHEELS.filter(active).map((w) => `${keyOf(w)}: ${state.results[IDX[w.id]] ?? '?'}`)].join('\n');
 }
 let toastT = 0;
 function toast(t) { const el = $('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('on'), 1800); }
@@ -498,29 +708,28 @@ function paintButtons() {
   $('restart').innerHTML = svg(ICON.restart);
 }
 $('mute').onclick = () => { muted = !muted; paintButtons(); };
-$('spin').onclick = () => spin(0.5 + Math.random() * 0.4, 1);
+$('spin').onclick = () => spin(0.4 + Math.random() * 0.5, 1);
 $('restart').onclick = askRestart;
 $('again').onclick = restart;
 $('copy').onclick = copy;
 document.addEventListener('keydown', (e) => {
-  if ((e.key === ' ' || e.key === 'Enter') && e.target === document.body) { e.preventDefault(); spin(0.5 + Math.random() * 0.4, 1); }
+  if ((e.key === ' ' || e.key === 'Enter') && e.target === document.body) { e.preventDefault(); spin(0.4 + Math.random() * 0.5, 1); }
 });
 
 // ── Boot (keeps progress when the page reloads in place) ─────
 function start(data) {
-  if (data && data.v === 3 && Array.isArray(data.results)) {
+  if (data && data.v === 4 && Array.isArray(data.results)) {
     state.results = data.results.slice(0, WHEELS.length);
     state.i = Math.min(WHEELS.length - 1, Math.max(0, data.i | 0));
-    state.done = !!data.done;
+    state.done = !!data.done; state.nick = data.nick || '';
     while (state.i > 0 && !active(WHEELS[state.i])) state.i--;
   }
   paintButtons();
   setWheel(state.i, false);
-  renderLists();
-  if (state.done) { app.classList.add('done'); return; }
-  if (landed()) timer = setTimeout(next, 900);
+  if (state.done) return finish();
+  if (landed()) { busy = true; paintSpin(); timer = setTimeout(next, 900); }
 }
-try { window.claude?.hot?.snapshot?.(() => ({ v: 3, i: state.i, results: state.results, done: state.done })); } catch {}
+try { window.claude?.hot?.snapshot?.(() => ({ v: 4, i: state.i, results: state.results, done: state.done, nick: state.nick })); } catch {}
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
 }
 </script>

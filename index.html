@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <title>Naruto Character Wheel</title>
-<meta name="claude:search" content="A spin-the-wheel page that builds a Naruto character over about 36 wheels: clan (48 clans), village, homeland, era, story, name, age, hair, personality, kekkei genkai, eyes (dojutsu), chakra nature and second nature, rank, sensei, fighting style, weapon, gear, signature jutsu, forbidden jutsu, summon, sage mode, tailed beast, special trait, weakness, best friend, rival, enemy, biggest mission, reputation, dream, fear, training arc and power level, plus bonus wheels for Mangekyo power, Susanoo colour, Byakugan level, Rinnegan power and beast bond. You spin each wheel yourself with the SPIN button or by flicking it; it spins for 3.3 seconds and lands on your answer. At the end you see your full character. Black background, phone-style spinner like the wheel videos on TikTok.">
+<meta name="claude:search" content="A spin-the-wheel page that builds a Naruto character over 26 wheels: clan (48 clans), village, homeland, era, age, kekkei genkai, eyes (dojutsu), chakra nature and second nature, rank, sensei, fighting style, IQ, battle IQ, weapon, legendary weapon, ninja gear, signature jutsu, elemental jutsu, taijutsu move, forbidden jutsu, summon, sage mode, tailed beast, special trait and weakness, plus bonus wheels for how you got your eyes, Mangekyo power, Susanoo colour, Byakugan level, Rinnegan power and beast bond. You spin each wheel yourself with the SPIN button or by flicking it; it spins for 3.3 seconds and lands on your answer. At the end you see your full character. Black background, phone-style spinner like the wheel videos on TikTok.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
 <style>
@@ -22,8 +22,8 @@ button:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .app{height:100%;display:grid;grid-template-columns:minmax(0,1fr)}
 .stage{height:100%;display:flex;flex-direction:column;align-items:center;padding:max(12px,env(safe-area-inset-top)) 16px max(10px,env(safe-area-inset-bottom));min-height:0}
 .head{display:grid;justify-items:center;text-align:center;width:100%;flex:none}
-.emoji{font-size:clamp(38px,6.5vh,58px);line-height:1;margin-bottom:-16px;position:relative;z-index:1;filter:drop-shadow(0 4px 6px rgba(0,0,0,.6))}
-.pill{background:var(--chip);border-radius:20px;padding:18px 26px 13px;font-weight:800;font-size:clamp(24px,4.4vh,38px);letter-spacing:-.01em;line-height:1.1;max-width:100%;white-space:nowrap;overflow:hidden}
+.emoji{flex:none;font-size:clamp(38px,6.5vh,58px);line-height:1;margin-bottom:-16px;position:relative;z-index:1;filter:drop-shadow(0 4px 6px rgba(0,0,0,.6))}
+.pill{flex:none;background:var(--chip);border-radius:20px;padding:18px 26px 13px;font-weight:800;font-size:clamp(24px,4.4vh,38px);letter-spacing:-.01em;line-height:1.1;max-width:100%;white-space:nowrap;overflow:hidden}
 .labelbox{font-size:clamp(34px,7vh,62px);height:1.2em;width:100%;margin-top:clamp(10px,2.2vh,22px);display:grid;place-items:center;overflow:hidden}
 .label{font-weight:800;line-height:1.1;letter-spacing:-.015em;white-space:nowrap;max-width:100%;text-shadow:0 2px 12px rgba(255,255,255,.12)}
 .label.pop{animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
@@ -138,16 +138,8 @@ const WHEELS = [
     items: ['Land of Fire', 'Land of Wind', 'Land of Water', 'Land of Lightning', 'Land of Earth', 'Land of Rain', 'Land of Rice Fields', 'Land of Grass', 'Land of Waterfalls', 'Land of Whirlpools', 'Land of Hot Water', 'Land of Frost', 'Land of Snow', 'Land of Iron', 'Land of Tea', 'Land of Waves', 'Land of Rivers', 'Land of Birds', 'Land of Vegetables', 'Land of Demons', 'Land of Bears', 'Land of Sky', 'The Moon'] },
   { id: 'era', q: 'Your Era?', e: '⏳', pal: 'steel',
     items: ['Warring States', 'Village Founding', 'First Shinobi War', 'Second Shinobi War', 'Third Shinobi War', 'Naruto Part 1', 'Shippūden', 'Fourth Great War', 'The Last (Moon)', 'Boruto era', 'Two Blue Vortex', 'Age of Kaguya'] },
-  { id: 'story', q: 'Your Story?', e: '🌱', pal: 'mint',
-    items: ['Weak → Strong', 'Already in prime', 'Born legendary', 'Late bloomer', 'Fallen genius', 'Underdog', 'Born prodigy', 'Retired legend', 'The Chosen One', 'Average ninja', 'Comeback kid', 'Lost memories', 'Last of the clan', 'Secret royal'] },
-  { id: 'name', q: 'Your Name?', e: '✍️', pal: 'pink',
-    items: ['Kaito', 'Hikari', 'Ren', 'Aiko', 'Haruto', 'Mei', 'Sora', 'Hana', 'Akira', 'Sakuya', 'Daichi', 'Rin', 'Riku', 'Kaede', 'Kenji', 'Ayame', 'Ryū', 'Hotaru', 'Jin', 'Izumi', 'Kazuki', 'Yume', 'Raiden', 'Akane', 'Shin', 'Suzume', 'Hayato', 'Tsubaki', 'Itsuki', 'Kasumi', 'Tatsuya', 'Momiji', 'Arata', 'Sayuri', 'Ginji', 'Nanami', 'Tora', 'Kurumi', 'Ryōma', 'Shiori'] },
   { id: 'age', q: 'Your Age?', e: '🎂', pal: 'rose',
     items: ['8 years', '10 years', '12 years', '13 years', '14 years', '16 years', '17 years', '19 years', '22 years', '26 years', '30 years', '35 years', '45 years', '60 years', '80 years', 'Immortal'] },
-  { id: 'hair', q: 'Your Hair?', e: '💇', pal: 'purple',
-    items: ['Black', 'Blonde', 'Pink', 'Red', 'White', 'Silver', 'Blue', 'Dark blue', 'Brown', 'Green', 'Orange', 'Purple', 'Grey', 'Crimson', 'Two-tone', 'Bald'] },
-  { id: 'person', q: 'Your Personality?', e: '😤', pal: 'orange',
-    items: ['Hyperactive', 'Cool & quiet', 'Lazy genius', 'Kind-hearted', 'Hot-headed', 'Cold', 'Cheerful', 'Shy', 'Arrogant', 'Loyal', 'Mysterious', 'Funny', 'Serious', 'Brave', 'Sneaky', 'Proud', 'Gentle', 'Wild', 'Calm', 'Crazy', 'Stubborn', 'Lonely'] },
   { id: 'kg', q: 'Your Kekkei Genkai?', e: '🧬', pal: 'purple',
     items: ['None', 'Wood Release', 'Ice Release', 'Lava Release', 'None', 'Boil Release', 'Storm Release', 'Explosion Release', 'Magnet Release', 'None', 'Scorch Release', 'Swift Release', 'Dark Release', 'Steel Release', 'None', 'Crystal Release', 'Dead Bone Pulse', 'Sage Transformation', 'Dust Release', 'None', 'Blaze Release', 'Yin–Yang Release', 'Mirror Release', 'Ash Release'] },
   { id: 'eyes', q: 'Your Eyes?', e: '👁️', pal: 'red',
@@ -172,6 +164,10 @@ const WHEELS = [
     items: ['Kakashi', 'Jiraiya', 'Tsunade', 'Orochimaru', 'Might Guy', 'Kurenai', 'Asuma', 'Minato', 'Itachi', 'Hiruzen', 'Killer B', 'Iruka', 'Yamato', 'Konohamaru', 'Naruto', 'Sasuke', 'Kabuto', 'Madara', 'Hashirama', 'Tobirama', 'Hagoromo', 'Kushina', 'Shisui', 'Obito', 'Nagato', 'Chiyo', 'Gaara', 'Ōnoki', 'A (Raikage)', 'Mei Terumī', 'Zabuza', 'Danzō', 'Shikamaru', 'Rock Lee', 'Sakura', 'Neji', 'Ebisu', 'Might Dai', 'Kisame', 'Fukasaku', 'Shino', 'Mū', 'Hanzō', 'Unknown master'] },
   { id: 'style', q: 'Your Fighting Style?', e: '⚡', pal: 'gold',
     items: ['Offensive', 'Defensive', 'Close-range', 'Long-range', 'Assassin', 'Tactical fighter', 'Support ninja', 'Medical ninja', 'Sensor ninja', 'All-rounder', 'Genjutsu specialist', 'Ninjutsu specialist', 'Taijutsu specialist', 'Weapon specialist', 'Sealing specialist', 'Puppet master', 'Barrier ninja', 'Tracker', 'Berserker', 'Trickster'] },
+  { id: 'iq', q: 'Your IQ?', e: '🧠', pal: 'cyan',
+    items: ['IQ 60', 'IQ 70', 'IQ 80', 'IQ 90', 'IQ 100', 'IQ 110', 'IQ 120', 'IQ 130', 'IQ 140', 'IQ 150', 'IQ 160', 'IQ 180', 'IQ 200', 'IQ 250'] },
+  { id: 'biq', q: 'Your Battle IQ?', e: '♟️', pal: 'mint',
+    items: ['1/10', '2/10', '3/10', '4/10', '5/10', '6/10', '7/10', '8/10', '9/10', '10/10'] },
   { id: 'weapon', q: 'Your Weapon?', e: '⚔️', pal: 'steel',
     items: ['Kunai', 'Shuriken', 'Katana', 'Tantō', 'Twin blades', 'Scythe', 'Bō staff', 'Ninja wire', 'Explosive tags', 'Chakra blades', 'Senbon', 'Kusarigama', 'Nunchaku', 'Bow & arrows', 'Iron claws', 'Giant fan', 'Puppets', 'Giant Shuriken', 'Shinobi Gauntlet', 'No weapon'] },
   { id: 'legend', q: 'Your Legendary Weapon?', e: '🗡️', pal: 'gold',
@@ -198,24 +194,6 @@ const WHEELS = [
     items: ['Genius', 'Natural prodigy', 'Huge chakra', 'Perfect chakra control', 'Fast regeneration', 'Enhanced senses', 'High pain tolerance', 'Photographic memory', 'Tactical talent', 'Strong life force', 'Iron body', 'Super speed', 'Sage potential', 'Curse Mark ready', 'Adaptable', 'Unique bloodline', 'No special trait', 'Unbreakable will', 'Lucky', 'Sensor type', 'Hard worker'] },
   { id: 'weak', q: 'Your Weakness?', e: '💔', pal: 'rose',
     items: ['Low chakra', 'Bad chakra control', 'No genjutsu talent', 'Hot-headed', 'Overconfident', 'Afraid of blood', 'Bad eyesight', 'Slow', 'Weak body', 'Can’t mold chakra', 'Lazy', 'Eye strain', 'Short lifespan', 'Tires fast', 'Sickness', 'Bad at teamwork', 'Too trusting', 'Haunted by the past', 'Gets lost', 'Can’t swim'] },
-  { id: 'friend', q: 'Your Best Friend?', e: '🫂', pal: 'sea',
-    items: ['Naruto', 'Sasuke', 'Sakura', 'Hinata', 'Shikamaru', 'Chōji', 'Ino', 'Kiba', 'Shino', 'Rock Lee', 'Neji', 'Tenten', 'Gaara', 'Temari', 'Kankurō', 'Sai', 'Konohamaru', 'Boruto', 'Sarada', 'Mitsuki', 'Shikadai', 'Inojin', 'Chōchō', 'Kawaki', 'Himawari', 'Killer B', 'Haku', 'Jūgo', 'Suigetsu', 'Karin', 'Shisui', 'Kurama'] },
-  { id: 'rival', q: 'Your Rival?', e: '🤜', pal: 'red',
-    items: ['Naruto', 'Sasuke', 'Rock Lee', 'Neji', 'Gaara', 'Kiba', 'Shikamaru', 'Sakura', 'Ino', 'Kakashi', 'Might Guy', 'Boruto', 'Sarada', 'Kawaki', 'Itachi', 'Obito', 'Madara', 'Hashirama', 'Suigetsu', 'Kimimaro', 'Haku', 'Zabuza', 'Sai', 'Konohamaru', 'Darui', 'Kurotsuchi', 'Chōjūrō', 'Shinki', 'Tenten', 'Mitsuki'] },
-  { id: 'enemy', q: 'Your Enemy?', e: '😈', pal: 'purple',
-    items: ['Orochimaru', 'Madara', 'Obito', 'Pain', 'Kaguya', 'Kabuto', 'Danzō', 'Black Zetsu', 'Kisame', 'Itachi', 'Deidara', 'Sasori', 'Hidan', 'Kakuzu', 'Momoshiki', 'Isshiki', 'Jigen', 'Code', 'Kinshiki', 'Toneri', 'Zabuza', 'Gatō', 'Mizuki', 'Sound Four', 'Kimimaro', 'Shin Uchiha', 'Urashiki', 'Delta', 'Boro', 'Konan', 'Hanzō', 'Ten-Tails', 'The Akatsuki', 'Your own clan'] },
-  { id: 'mission', q: 'Your Biggest Mission?', e: '📜', pal: 'sand',
-    items: ['Catch Tora the cat', 'Land of Waves', 'Chūnin Exams', 'Sasuke Retrieval', 'Save the Kazekage', 'Hunt the Akatsuki', 'Stop Pain', 'Fourth Great War', 'Save the Moon', 'Guard the Daimyō', 'Kage Summit', 'Steal a scroll', 'Spy in the Rain', 'Escort a princess', 'Assassination', 'Seal a Tailed Beast', 'Break the Tsukuyomi', 'Fight Kara', 'Guard the Hokage', 'Find a lost sensei', 'Get stolen eyes back', 'Border patrol', 'Babysit Genin', 'Weed a garden'] },
-  { id: 'rep', q: 'Your Reputation?', e: '📣', pal: 'teal',
-    items: ['Unknown', 'Hero of the Village', 'Feared rogue', 'Living legend', 'Hated by the village', 'Respected', 'Bingo Book B-rank', 'Bingo Book S-rank', 'Class clown', 'Talked-about prodigy', 'Traitor', 'Savior of the World', 'Mysterious stranger', 'Village pride'] },
-  { id: 'dream', q: 'Your Dream?', e: '💭', pal: 'night',
-    items: ['Become Hokage', 'Become Kage', 'Revenge', 'Peace for all', 'Restore my clan', 'Surpass my sensei', 'Be the strongest', 'Protect my friends', 'Find the truth', 'Destroy Akatsuki', 'Master every jutsu', 'Change the ninja world', 'Find my family', 'Be a great medic', 'Rule the world', 'Travel the world', 'Beat my rival', 'Never give up'] },
-  { id: 'fear', q: 'Your Biggest Fear?', e: '😱', pal: 'violet',
-    items: ['Losing friends', 'Being alone', 'Being weak', 'Genjutsu', 'Bugs', 'Ghosts', 'The dark', 'Deep water', 'Heights', 'Failing a mission', 'Orochimaru', 'The beast inside', 'Losing my eyes', 'Being forgotten', 'Spiders', 'Thunder', 'Needles', 'Nothing at all'] },
-  { id: 'train', q: 'Your Training Arc?', e: '🏋️', pal: 'ember',
-    items: ['1 year of training', '3 years of training', '5 years of training', '10 years of training', 'Trained with sensei', 'Mastered a new jutsu', 'Unlocked bloodline', 'Sage training', 'Tailed Beast training', 'Under a waterfall', 'Eight Gates training', 'Land of Iron training', 'Secret ANBU training', 'Trained by the Sage'] },
-  { id: 'power', q: 'Your Power Level?', e: '💥', pal: 'gold',
-    items: ['Academy dropout', 'Genin level', 'Chūnin level', 'Jōnin level', 'Elite Jōnin', 'ANBU level', 'Kage level', 'High Kage level', 'Sannin level', 'Akatsuki level', 'Jinchūriki level', 'Legendary level', 'Six Paths level', 'Ōtsutsuki level', 'God level'] },
 ];
 WHEELS.forEach((w) => { w.c = PAL[w.pal][1]; w.pal = PAL[w.pal]; });
 const IDX = Object.fromEntries(WHEELS.map((w, i) => [w.id, i]));
@@ -530,7 +508,7 @@ document.addEventListener('keydown', (e) => {
 
 // ── Boot (keeps progress when the page reloads in place) ─────
 function start(data) {
-  if (data && data.v === 2 && Array.isArray(data.results)) {
+  if (data && data.v === 3 && Array.isArray(data.results)) {
     state.results = data.results.slice(0, WHEELS.length);
     state.i = Math.min(WHEELS.length - 1, Math.max(0, data.i | 0));
     state.done = !!data.done;
@@ -542,7 +520,7 @@ function start(data) {
   if (state.done) { app.classList.add('done'); return; }
   if (landed()) timer = setTimeout(next, 900);
 }
-try { window.claude?.hot?.snapshot?.(() => ({ v: 2, i: state.i, results: state.results, done: state.done })); } catch {}
+try { window.claude?.hot?.snapshot?.(() => ({ v: 3, i: state.i, results: state.results, done: state.done })); } catch {}
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
 }
 </script>

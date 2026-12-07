@@ -6,7 +6,7 @@ Open `index.html` in any browser. It is one file, with no install and no build s
 
 ## The wheels
 
-Clan (48 clans), Village, Homeland, Era, Story, Name, Age, Hair, Personality, Kekkei Genkai, Eyes, Chakra Nature, Second Nature, Rank, Sensei, Fighting Style, Weapon, Legendary Weapon, Ninja Gear, Signature Jutsu, Elemental Jutsu, Taijutsu Move, Forbidden Jutsu, Summon, Sage Mode, Tailed Beast, Special Trait, Weakness, Best Friend, Rival, Enemy, Biggest Mission, Reputation, Dream, Biggest Fear, Training Arc and Power Level.
+Clan (48 clans), Village, Homeland, Era, Age, Kekkei Genkai, Eyes, Chakra Nature, Second Nature, Rank, Sensei, Fighting Style, IQ, Battle IQ, Weapon, Legendary Weapon, Ninja Gear, Signature Jutsu, Elemental Jutsu, Taijutsu Move, Forbidden Jutsu, Summon, Sage Mode, Tailed Beast, Special Trait and Weakness.
 
 Bonus wheels show up only when they fit what you spun:
 

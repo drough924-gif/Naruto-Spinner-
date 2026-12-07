@@ -1,6 +1,6 @@
 # Naruto Character Wheel
 
-A spin-the-wheel page like the wheel videos: you spin a big wheel, it spins for about 10 seconds and lands on your answer, then the next wheel comes up and waits for you. At the end you see your whole character.
+A spin-the-wheel page like the wheel videos: you spin a big wheel, it spins for about 7 seconds and lands on your answer, then the next wheel comes up and waits for you. At the end you see your whole character.
 
 Open `index.html` in any browser. It is one file, with no install and no build step.
 

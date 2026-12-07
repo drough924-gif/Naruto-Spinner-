@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <title>Naruto Character Wheel</title>
-<meta name="claude:search" content="A spin-the-wheel page that builds a Naruto character: a big colourful wheel spins by itself, lands on your clan, then your village, kekkei genkai, eyes, chakra nature, rank, sensei, summon, tailed beast, weapon, signature jutsu and power level. The landed name shows in large white text above the wheel. At the end you see your full character. Black background, phone-style spinner like the wheel videos on TikTok.">
+<meta name="claude:search" content="A spin-the-wheel page that builds a Naruto character: you spin a big colourful wheel with the SPIN button or by flicking it, and it lands on your clan, then your village, kekkei genkai, eyes, chakra nature, rank, sensei, summon, tailed beast, weapon, signature jutsu and power level. The landed name shows in large white text above the wheel. At the end you see your full character. Black background, phone-style spinner like the wheel videos on TikTok.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
 <style>
 /* VOICE occasion: a fun phone spinner video, loud and simple
    IDEA the spin-the-wheel clips people post: black screen, question pill, big landed name, huge wheel
-   PICTURE the wheel itself, filling the lower screen, spinning on its own
+   PICTURE the wheel itself, filling the lower screen, spun by the player (button, tap or flick)
    COLOUR pure black ground, white type, each wheel its own gradient (blue, green, purple, red, orange...)
    TYPE the phone's own heavy system sans (SF Pro on iPhone)
    LAYOUT phone: question, landed name, wheel, small controls; laptop: same column plus a "so far" list on the right */
@@ -28,17 +28,20 @@ button:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .label.pop{animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
 @keyframes pop{0%{transform:scale(.7)}100%{transform:scale(1)}}
 .wheelbox{flex:1;min-height:0;width:100%;display:grid;place-items:center;position:relative;padding:8px 0}
-.wheelbox canvas{display:block;cursor:pointer;touch-action:manipulation}
+.wheelbox canvas{display:block;cursor:grab;touch-action:none;user-select:none}
 .wheelbox.swap canvas{animation:swap .45s cubic-bezier(.2,1.2,.4,1)}
 @keyframes swap{from{transform:scale(.8) rotate(-25deg);opacity:0}}
 .controls{flex:none;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;padding-top:4px}
 .ctl{width:48px;height:48px;border-radius:50%;background:var(--chip);border:1px solid var(--line);display:grid;place-items:center;padding:0}
 .ctl:hover{background:#2c2c2e}
 .ctl svg{width:22px;height:22px}
-.prog{color:var(--muted);font-weight:700;font-size:15px;min-width:6.5em;text-align:center;white-space:nowrap}
+.prog{flex:none;color:var(--muted);font-weight:700;font-size:14px;text-align:center;white-space:nowrap;padding-top:6px}
+.spinbtn{min-width:160px;height:58px;padding:0 34px;border-radius:29px;border:0;background:#fff;color:#000;font-weight:900;font-size:23px;letter-spacing:.08em;transition:transform .08s,opacity .2s}
+.spinbtn:active:not(:disabled){transform:scale(.95)}
+.spinbtn:disabled{opacity:.3;cursor:default}
 .side{display:none}
 .end{display:none;width:100%;max-width:560px;flex:1;min-height:0;flex-direction:column;align-items:center;padding-top:6px}
-.app.done .head,.app.done .wheelbox,.app.done .controls,.app.done .side{display:none}
+.app.done .head,.app.done .wheelbox,.app.done .controls,.app.done .prog,.app.done .side{display:none}
 .app.done{grid-template-columns:minmax(0,1fr)}
 .app.done .end{display:flex}
 .card{width:100%;margin-top:18px;background:#0f0f10;border:1px solid var(--line);border-radius:20px;padding:6px 16px;overflow-y:auto;min-height:0}
@@ -79,11 +82,10 @@ button:focus-visible{outline:2px solid #fff;outline-offset:3px}
     </div>
     <div class="controls">
       <button class="ctl" id="mute" aria-label="Mute sound"></button>
-      <button class="ctl" id="play" aria-label="Pause"></button>
-      <span class="prog" id="prog">Wheel 1 of 12</span>
-      <button class="ctl" id="skip" aria-label="Skip to the result"></button>
+      <button class="spinbtn" id="spin">SPIN</button>
       <button class="ctl" id="restart" aria-label="Start over"></button>
     </div>
+    <div class="prog" id="prog">Wheel 1 of 12</div>
     <section class="end" id="end" aria-label="Your character">
       <div class="emoji" aria-hidden="true">📜</div>
       <div class="pill" style="color:#ffd60a">Your Character</div>
@@ -135,7 +137,7 @@ const app = $('app'), box = $('box'), cv = $('wheel'), g = cv.getContext('2d');
 const reduced = () => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch { return false; } };
 
 const state = { i: 0, results: [], done: false };
-let rot = Math.random() * TAU, anim = null, auto = true, muted = false, timer = 0, flash = null, size = 300, lastIdx = -1;
+let rot = Math.random() * TAU, anim = null, muted = false, timer = 0, flash = null, size = 300, lastIdx = -1;
 let colors = [], labels = [];
 
 // ── Sound (generated, no files) ─────────────────────────────
@@ -243,11 +245,14 @@ function resize() {
 }
 const ro = new ResizeObserver(resize); ro.observe(box);
 
-// ── Flow ────────────────────────────────────────────────────
+// ── Flow: the player spins each wheel ───────────────────────
 function showLabel(text, pop) {
   const el = $('label'); el.textContent = text;
   if (pop) { el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); }
 }
+const landed = () => state.results[state.i] != null;
+const canSpin = () => !anim && !drag && !state.done && !landed();
+function paintSpin() { $('spin').disabled = !canSpin(); }
 function setWheel(i, swap) {
   state.i = i;
   const w = WHEELS[i];
@@ -256,29 +261,37 @@ function setWheel(i, swap) {
   colors = paletteFor(w); flash = null; lastIdx = -1;
   rot = Math.random() * TAU;
   layoutLabels(); draw();
-  const landed = state.results[i];
-  showLabel(landed ? landed : w.items[indexAt(rot)], false);
+  showLabel(landed() ? state.results[i] : w.items[indexAt(rot)], false);
   if (swap && !reduced()) { box.classList.remove('swap'); void box.offsetWidth; box.classList.add('swap'); }
+  paintSpin();
 }
 const ease = (p) => 1 - Math.pow(1 - p, 4);
-function spin() {
-  if (anim || state.done || state.results[state.i] != null) return;
+// power 0..1 sets how hard it was thrown; dir 1 = clockwise, -1 = anticlockwise
+function spin(power = 0.6, dir = 1) {
+  if (!canSpin()) return;
   clearTimeout(timer);
+  audio();
   const w = WHEELS[state.i], n = w.items.length, a = TAU / n;
   const k = Math.floor(Math.random() * n);
   const target = 1.5 * Math.PI - (k + 0.5 + (Math.random() * 2 - 1) * 0.36) * a;
-  const delta = (((target - rot) % TAU) + TAU) % TAU;
   const quick = reduced();
-  anim = { from: rot, to: rot + delta + (quick ? 0 : (5 + Math.floor(Math.random() * 3)) * TAU), t0: performance.now(), dur: quick ? 450 : 4600 + Math.random() * 1600, k };
+  const turns = quick ? 0 : Math.round(3 + power * 6 + Math.random() * 2);
+  let delta;
+  if (dir > 0) delta = (((target - rot) % TAU) + TAU) % TAU + turns * TAU;
+  else delta = -((((rot - target) % TAU) + TAU) % TAU) - turns * TAU;
+  anim = { from: rot, to: rot + delta, t0: performance.now(), dur: quick ? 450 : 3600 + power * 2600 + Math.random() * 900, k };
+  paintSpin();
   requestAnimationFrame(loop);
+}
+function follow() {
+  const idx = indexAt(rot);
+  if (idx !== lastIdx) { lastIdx = idx; showLabel(WHEELS[state.i].items[idx], false); tick(); }
 }
 function loop(t) {
   if (!anim) return;
   const p = Math.min(1, (t - anim.t0) / anim.dur);
   rot = anim.from + (anim.to - anim.from) * ease(p);
-  const idx = indexAt(rot);
-  if (idx !== lastIdx) { lastIdx = idx; showLabel(WHEELS[state.i].items[idx], false); tick(); }
-  draw();
+  follow(); draw();
   if (p < 1) requestAnimationFrame(loop); else land();
 }
 function land() {
@@ -289,37 +302,55 @@ function land() {
   flash = { idx: k, t0: performance.now() };
   const fl = () => { draw(); if (flash && performance.now() - flash.t0 < 1150) requestAnimationFrame(fl); };
   requestAnimationFrame(fl);
-  renderLists();
-  if (auto) timer = setTimeout(next, 1800);
+  renderLists(); paintSpin();
+  timer = setTimeout(next, 2000);
 }
 function next() {
   clearTimeout(timer);
   if (state.i + 1 >= WHEELS.length) return finish();
   setWheel(state.i + 1, true);
-  if (auto) timer = setTimeout(spin, reduced() ? 300 : 900);
 }
 function finish() {
   state.done = true; app.classList.add('done'); renderLists();
   $('again').focus({ preventScroll: true });
 }
 function restart() {
-  clearTimeout(timer); anim = null;
+  clearTimeout(timer); anim = null; drag = null;
   state.i = 0; state.results = []; state.done = false; app.classList.remove('done');
   setWheel(0, true); renderLists();
-  if (auto) timer = setTimeout(spin, 900);
 }
-function skip() {
-  if (state.done) return;
-  if (anim) { anim.t0 = -1e9; return; }
-  if (state.results[state.i] != null) return next();
-  spin(); if (anim) anim.t0 = -1e9;
-}
-function setAuto(on) {
-  auto = on; paintButtons();
-  if (!on) { clearTimeout(timer); return; }
-  if (anim || state.done) return;
-  if (state.results[state.i] != null) next(); else spin();
-}
+
+// Flick the wheel with a finger or the mouse; a plain tap spins it too.
+let drag = null;
+const angleOf = (e) => { const r = cv.getBoundingClientRect(); return Math.atan2(e.clientY - r.top - r.height / 2, e.clientX - r.left - r.width / 2); };
+cv.addEventListener('pointerdown', (e) => {
+  if (!canSpin()) return;
+  audio();
+  drag = { a0: angleOf(e), rot0: rot, moved: 0, samples: [{ t: performance.now(), r: rot }] };
+  cv.setPointerCapture(e.pointerId);
+});
+cv.addEventListener('pointermove', (e) => {
+  if (!drag) return;
+  let d = angleOf(e) - drag.a0;
+  d = Math.atan2(Math.sin(d), Math.cos(d));
+  drag.a0 = angleOf(e);
+  rot += d; drag.moved += Math.abs(d);
+  drag.samples.push({ t: performance.now(), r: rot });
+  if (drag.samples.length > 6) drag.samples.shift();
+  follow(); draw();
+});
+const release = () => {
+  if (!drag) return;
+  const s = drag.samples, a = s[0], b = s[s.length - 1];
+  const v = b.t > a.t ? (b.r - a.r) / (b.t - a.t) : 0; // radians per ms
+  const moved = drag.moved;
+  drag = null;
+  if (moved < 0.06) return spin(0.6, 1);           // tap
+  if (Math.abs(v) > 0.0025) return spin(Math.min(1, Math.abs(v) / 0.02), Math.sign(v)); // flick
+  paintSpin();                                       // slow drag: just leave it there
+};
+cv.addEventListener('pointerup', release);
+cv.addEventListener('pointercancel', release);
 
 // ── Lists ───────────────────────────────────────────────────
 function rowsHTML() {
@@ -357,24 +388,21 @@ async function copy() {
 const ICON = {
   sound: '<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/>',
   mute: '<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/>',
-  pause: '<path d="M8 5v14M16 5v14"/>',
-  play: '<path d="M7 4.5v15l12-7.5z"/>',
-  skip: '<path d="M5 5l9 7-9 7zM18 5v14"/>',
   restart: '<path d="M4 12a8 8 0 1 0 2.3-5.6"/><path d="M4 4v5h5"/>',
 };
 const svg = (p) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
 function paintButtons() {
   $('mute').innerHTML = svg(muted ? ICON.mute : ICON.sound); $('mute').setAttribute('aria-label', muted ? 'Turn sound on' : 'Mute sound');
-  $('play').innerHTML = svg(auto ? ICON.pause : ICON.play); $('play').setAttribute('aria-label', auto ? 'Pause' : 'Play');
-  $('skip').innerHTML = svg(ICON.skip); $('restart').innerHTML = svg(ICON.restart);
+  $('restart').innerHTML = svg(ICON.restart);
 }
 $('mute').onclick = () => { muted = !muted; paintButtons(); };
-$('play').onclick = () => setAuto(!auto);
-$('skip').onclick = skip;
+$('spin').onclick = () => spin(0.6, 1);
 $('restart').onclick = restart;
 $('again').onclick = restart;
 $('copy').onclick = copy;
-cv.onclick = () => { if (anim) return; if (state.results[state.i] != null) next(); else spin(); };
+document.addEventListener('keydown', (e) => {
+  if ((e.key === ' ' || e.key === 'Enter') && e.target === document.body) { e.preventDefault(); spin(0.6, 1); }
+});
 
 // ── Boot (keeps progress when the page reloads in place) ─────
 function start(data) {
@@ -387,8 +415,7 @@ function start(data) {
   setWheel(state.i, false);
   renderLists();
   if (state.done) { app.classList.add('done'); return; }
-  if (state.results[state.i] != null) timer = setTimeout(next, 900);
-  else timer = setTimeout(spin, 900);
+  if (landed()) timer = setTimeout(next, 900);
 }
 try { window.claude?.hot?.snapshot?.(() => ({ i: state.i, results: state.results, done: state.done })); } catch {}
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});

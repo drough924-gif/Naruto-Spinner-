@@ -1,6 +1,6 @@
 # Naruto Character Wheel
 
-A spin-the-wheel page like the wheel videos: a big wheel spins by itself and lands on your answer, then moves on to the next question. At the end you see your whole character.
+A spin-the-wheel page like the wheel videos: you spin a big wheel and it lands on your answer, then the next wheel comes up and waits for you. At the end you see your whole character.
 
 Open `index.html` in any browser. It is one file, with no install and no build step.
 
@@ -23,7 +23,8 @@ Open `index.html` in any browser. It is one file, with no install and no build s
 
 - Every slice on a wheel has the same chance.
 - The name under the pointer shows in big text above the wheel while it spins.
-- Controls: sound on or off, pause or play, skip (land right away), and start over. You can also tap the wheel to spin it.
+- The wheel never spins by itself. Press **SPIN** (or Space), tap the wheel, or flick it with your finger or mouse. A harder flick spins it faster.
+- The other buttons turn the sound on or off and start over.
 - At the end, **Spin again** starts a new character. **Copy result** copies the list as text.
 
 To change what is on a wheel, edit the `items` list for that wheel near the top of the script in `index.html`.
